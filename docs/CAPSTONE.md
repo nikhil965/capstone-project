@@ -3,11 +3,10 @@
 
 | Submission detail | Value |
 |---|---|
-| Student name | _Enter your name_ |
-| Student ID | _Enter your student ID_ |
-| Course / section | _Enter course and section_ |
-| Faculty | _Enter faculty name, if required_ |
-| Submission date | _Enter date_ |
+| Student name | Nikhil kumar |
+| Student ID | 2301010209 |
+| Course / section |B.tech Cse Core |
+| Faculty | Sourabh Jain |
 | GitHub repository | [github.com/nikhil965/capstone-project](https://github.com/nikhil965/capstone-project) |
 
 > **Submission guidance:** This is the editable capstone report. Complete the student details, capture screenshots from your own running demo, export this Markdown to PDF if required, and upload the report and repository link to ZOSIMA. The repository's SVG dashboard is an illustrative preview, not a screenshot of a live deployment.
