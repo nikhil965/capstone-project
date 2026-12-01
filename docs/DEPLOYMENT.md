@@ -12,6 +12,8 @@ The Render Blueprint in `render.yaml` is deployed at [https://aquapulse-5ccc.onr
 
 The free instance may sleep when idle, so the first request can take longer while it starts. The app uses sample data only; it has no authentication or persistent storage. Do not use the public service for sensitive or production data without adding the required controls.
 
+The dashboard map, trend history, and reports are generated from fictional sample station data. The insights endpoint is a deterministic rules engine, not a connected AI model.
+
 ## Kubernetes prerequisites
 
 - A Kubernetes cluster and `kubectl` context with namespace-scoped deployment permissions.

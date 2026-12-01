@@ -21,11 +21,11 @@ An end-to-end DevOps capstone: explore sample watershed readings in a polished d
 
 ## What is AquaPulse?
 
-AquaPulse is a reproducible water-quality monitoring demo and a complete software-delivery capstone. Its web dashboard presents sample station readings, zone filters, network-health summaries, and alerts. Its Flask API exposes the same data to clients and exports Prometheus metrics.
+AquaPulse is a reproducible water-quality monitoring demo and a complete software-delivery capstone. Its web dashboard presents sample station readings, zone filters, network-health summaries, and alerts. It also includes interactive pH/turbidity/temperature trend charts, a schematic map of five sample stations in Indian states, explainable threshold insights, and downloadable PDF/Excel snapshots.
 
 The project also demonstrates how a change can move from GitHub to a tested, scanned image and—when explicitly configured—to a Kubernetes canary. Prometheus, Grafana, structured logs, health probes, and a rollback runbook show how that release can be observed and recovered.
 
-> **Educational demo only:** readings and thresholds are illustrative, not regulatory or public-health advice. There is no real sensor, authentication, durable database, or alert-delivery integration. Do not expose the demo publicly without adding appropriate safeguards.
+> **Educational demo only:** readings, chart history, station locations, and thresholds are illustrative. No real sensors or AI model are connected; the insight panel uses transparent rules. This is not regulatory or public-health advice. There is no authentication, durable database, or alert-delivery integration. Do not use the public demo for sensitive data.
 
 ## Run the project
 
@@ -75,6 +75,10 @@ curl -fsS http://localhost:8080/healthz
 curl -fsS http://localhost:8080/api/v1/summary
 curl -fsS 'http://localhost:8080/api/v1/readings?site=East%20Reach'
 curl -fsS http://localhost:8080/api/v1/alerts
+curl -fsS 'http://localhost:8080/api/v1/analytics?hours=24'
+curl -fsS http://localhost:8080/api/v1/insights
+curl -fOJ http://localhost:8080/api/v1/reports/water-quality.pdf
+curl -fOJ http://localhost:8080/api/v1/reports/water-quality.xlsx
 curl -fsS http://localhost:8080/metrics
 ```
 
@@ -85,6 +89,10 @@ curl -fsS http://localhost:8080/metrics
 | `GET /api/v1/summary` | Station, health, alert, and zone totals |
 | `GET /api/v1/readings` | Sample readings; optionally filter by a known `site` |
 | `GET /api/v1/alerts` | Out-of-range sample readings |
+| `GET /api/v1/analytics?hours=24` | Synthetic pH, turbidity, and temperature trends; supports 24, 72, or 168 hours |
+| `GET /api/v1/insights` | Explainable threshold observations and recommended checks (rule-based, not an AI model) |
+| `GET /api/v1/reports/water-quality.pdf` | Download a formatted PDF snapshot |
+| `GET /api/v1/reports/water-quality.xlsx` | Download an Excel workbook with readings and insights |
 | `GET /metrics` | Prometheus request counter and sensor gauges |
 
 Example summary from the included five-station dataset:
@@ -98,7 +106,7 @@ Example summary from the included five-station dataset:
 }
 ```
 
-The pH demonstration range is 6.5–8.5 inclusive; turbidity alert threshold is above 5 NTU; temperature alert threshold is above 32 °C. See the [API reference](docs/API.md) for response details and caveats.
+The map uses fictional sample points in Uttarakhand, Himachal Pradesh, Assam, Odisha, and Karnataka. The pH demonstration range is 6.5–8.5 inclusive; turbidity alert threshold is above 5 NTU; temperature alert threshold is above 32 °C. See the [API reference](docs/API.md) for response details and caveats.
 
 ## Architecture
 
@@ -131,12 +139,12 @@ bandit -q -r aquapulse
 pip-audit -r requirements.txt
 ```
 
-The focused test suite covers the dashboard/static assets, liveness and readiness, summary consistency, zone filtering and invalid input, alerts, Prometheus output, security headers, and JSON 404 responses.
+The focused test suite covers dashboard/static assets, liveness/readiness, summary consistency, zone filtering, Indian state data, chart APIs, rule-based insights, PDF/Excel generation, alerts, Prometheus output, security headers, and JSON 404 responses.
 
 ## Repository map
 
 ```text
-aquapulse/                  Flask API, dashboard, sample telemetry, metrics
+aquapulse/                  Flask API, dashboard, Indian demo locations, charts, exports
 tests/                      Endpoint and behavior tests
 .github/workflows/          CI security gates and image release / optional CD
 .github/dependabot.yml      Dependency, action, container, and Terraform updates

@@ -1,3 +1,7 @@
+from io import BytesIO
+
+from openpyxl import load_workbook
+
 from aquapulse.app import SENSORS, create_app
 
 
@@ -38,6 +42,48 @@ def test_readings_can_be_filtered_and_invalid_sites_are_rejected():
     invalid = client().get("/api/v1/readings?site=Nowhere")
     assert invalid.status_code == 400
     assert invalid.json["error"] == "Unknown site"
+    assert {row["state"] for row in client().get("/api/v1/readings").json["readings"]} == {
+        "Uttarakhand", "Himachal Pradesh", "Assam", "Odisha", "Karnataka",
+    }
+
+
+def test_analytics_returns_synthetic_series_and_rejects_invalid_ranges():
+    test_client = client()
+    response = test_client.get("/api/v1/analytics?hours=24")
+    assert response.status_code == 200
+    assert response.json["hours"] == 24
+    assert len(response.json["series"]) == len(SENSORS)
+    assert len(response.json["series"][0]["points"]) == 5
+    assert "Illustrative" in response.json["data_note"]
+
+    invalid = test_client.get("/api/v1/analytics?hours=25")
+    assert invalid.status_code == 400
+
+
+def test_rule_based_insights_explain_out_of_range_readings():
+    response = client().get("/api/v1/insights")
+    assert response.status_code == 200
+    assert response.json["mode"] == "explainable_rules"
+    assert "not AI diagnosis" in response.json["disclaimer"]
+    assert {insight["sensor_id"] for insight in response.json["insights"]} == {"AQ-201"}
+    assert all(insight["recommendation"] for insight in response.json["insights"])
+
+
+def test_pdf_and_excel_reports_download_with_expected_contents():
+    test_client = client()
+    pdf = test_client.get("/api/v1/reports/water-quality.pdf")
+    assert pdf.status_code == 200
+    assert pdf.mimetype == "application/pdf"
+    assert pdf.data.startswith(b"%PDF")
+    assert "attachment" in pdf.headers["Content-Disposition"]
+
+    excel = test_client.get("/api/v1/reports/water-quality.xlsx")
+    assert excel.status_code == 200
+    workbook = load_workbook(BytesIO(excel.data), read_only=True)
+    assert workbook.sheetnames == ["Station Readings", "Explainable Insights"]
+    rows = list(workbook["Station Readings"].values)
+    assert len(rows) == len(SENSORS) + 4
+    assert "Uttarakhand" in {row[4] for row in rows[4:]}
 
 
 def test_alerts_identify_out_of_range_sensor():

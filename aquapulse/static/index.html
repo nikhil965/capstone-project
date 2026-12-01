@@ -19,7 +19,10 @@
         </a>
         <div class="nav-label">WORKSPACE</div>
         <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Overview <span class="nav-dot"></span></a>
-        <a class="nav-item" href="#stations"><span class="nav-icon">⌖</span> Monitoring stations</a>
+        <a class="nav-item" href="#map"><span class="nav-icon">⌖</span> Live map</a>
+        <a class="nav-item" href="#analytics"><span class="nav-icon">⌁</span> Water analytics</a>
+        <a class="nav-item" href="#intelligence"><span class="nav-icon">✳</span> Intelligence</a>
+        <a class="nav-item" href="#reports"><span class="nav-icon">⇩</span> Reports</a>
         <a class="nav-item" href="#alerts"><span class="nav-icon">◉</span> Alert center <span class="alert-count" id="nav-alert-count">—</span></a>
         <div class="sidebar-bottom">
           <div class="network-card">
@@ -60,8 +63,35 @@
 
           <div class="section-row"><div><div class="section-title">Station readings <span class="count-pill" id="station-pill">—</span></div><div class="section-description">Latest field measurements by monitoring station</div></div><div class="legend"><span><i class="legend-dot good"></i> Within range</span><span><i class="legend-dot warn"></i> Attention</span></div></div>
           <section class="table-card" id="stations" aria-label="Station readings">
-            <div class="table-scroll"><table><thead><tr><th>STATION</th><th>WATERSHED ZONE</th><th>pH LEVEL <span class="th-hint">6.5 – 8.5</span></th><th>TURBIDITY <span class="th-hint">NTU</span></th><th>TEMPERATURE <span class="th-hint">°C</span></th><th>STATUS</th></tr></thead><tbody id="station-rows"><tr><td class="loading" colspan="6">Connecting to sensor network…</td></tr></tbody></table></div>
+            <div class="table-scroll"><table><thead><tr><th>STATION</th><th>LOCATION · INDIA</th><th>WATERSHED ZONE</th><th>pH LEVEL <span class="th-hint">6.5 – 8.5</span></th><th>TURBIDITY <span class="th-hint">NTU</span></th><th>TEMPERATURE <span class="th-hint">°C</span></th><th>STATUS</th></tr></thead><tbody id="station-rows"><tr><td class="loading" colspan="7">Connecting to sensor network…</td></tr></tbody></table></div>
             <div class="table-footer"><span id="table-count">Loading station data</span><span class="data-source"><span class="live-dot"></span> Sample telemetry</span></div>
+          </section>
+
+          <div class="section-row feature-heading" id="map"><div><div class="section-title">Monitoring across India <span class="count-pill">5 STATES</span></div><div class="section-description">Illustrative station locations · click a marker to inspect its reading</div></div><span class="map-note">SCHEMATIC MAP · NOT TO SCALE</span></div>
+          <section class="feature-card map-card">
+            <div class="india-map-wrap"><div id="india-map" class="india-map" role="group" aria-label="Schematic map of India showing five illustrative water monitoring stations"></div><div class="map-legend"><span><i class="legend-dot good"></i> Within range</span><span><i class="legend-dot warn"></i> Attention</span></div></div>
+            <div class="map-stations"><div class="map-list-heading">SAMPLE STATIONS <span>INDIA</span></div><div id="map-station-list"></div><p class="map-disclaimer">Fictional demo sites and coordinates; not real monitoring locations.</p></div>
+          </section>
+
+          <div class="section-row feature-heading" id="analytics"><div><div class="section-title">Water quality analytics <span class="count-pill">SAMPLE HISTORY</span></div><div class="section-description">Illustrative trend curves derived from the latest sample readings</div></div><label class="period-select"><span class="sr-only">Chart time range</span><select id="analytics-range" aria-label="Chart time range"><option value="24">Last 24 hours</option><option value="72">Last 3 days</option><option value="168">Last 7 days</option></select></label></div>
+          <section class="feature-card analytics-card">
+            <div class="chart-toolbar" role="tablist" aria-label="Water quality measurement">
+              <button class="chart-tab active" type="button" data-metric="ph" role="tab" aria-selected="true">pH level <span>6.5–8.5</span></button>
+              <button class="chart-tab" type="button" data-metric="turbidity" role="tab" aria-selected="false">Turbidity <span>NTU</span></button>
+              <button class="chart-tab" type="button" data-metric="temperature" role="tab" aria-selected="false">Temperature <span>°C</span></button>
+            </div>
+            <div id="analytics-chart" class="analytics-chart" aria-live="polite"><div class="loading">Loading sample trends…</div></div>
+            <div id="analytics-legend" class="chart-legend"></div>
+            <div class="chart-disclaimer">Synthetic history for interface demonstration. It is not time-series data collected from sensors.</div>
+          </section>
+
+          <div class="section-row feature-heading" id="intelligence"><div><div class="section-title">Water intelligence <span class="count-pill">EXPLAINABLE</span></div><div class="section-description">Rule-based observations explain what is unusual and what to check next</div></div><span class="map-note">TRANSPARENT THRESHOLD RULES · NOT AI DIAGNOSIS</span></div>
+          <section class="insights-grid" id="insight-list" aria-live="polite"><div class="alert-empty">Loading explainable insights…</div></section>
+
+          <div class="section-row feature-heading report-heading" id="reports"><div><div class="section-title">Field-ready reports <span class="count-pill">EXPORT</span></div><div class="section-description">Download a snapshot of sample readings and explainable findings</div></div></div>
+          <section class="feature-card report-card">
+            <div class="report-copy"><span class="report-icon">⇩</span><div><strong>Take your water report with you</strong><p>Current readings, state locations, thresholds, and suggested checks.</p></div></div>
+            <div class="report-actions"><a class="export-button" href="/api/v1/reports/water-quality.pdf">Download PDF <span>↗</span></a><a class="export-button secondary" href="/api/v1/reports/water-quality.xlsx">Download Excel <span>↗</span></a></div>
           </section>
 
           <div class="section-row alert-heading" id="alerts"><div><div class="section-title">Attention needed <span class="count-pill amber-pill" id="alert-pill">—</span></div><div class="section-description">Readings outside configured water-quality limits</div></div><a class="text-link" href="#stations">View all stations <span>→</span></a></div>

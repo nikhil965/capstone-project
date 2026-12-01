@@ -39,7 +39,11 @@ AquaPulse answers this with a working sample-data application and an end-to-end 
 | Objective | Acceptance evidence |
 |---|---|
 | Present water readings clearly | Responsive dashboard, site filter, health summary, station table, and attention list |
-| Expose a stable service interface | Documented JSON API, liveness/readiness routes, and Prometheus metrics endpoint |
+| Show station geography | Schematic India map and location labels for five fictional sample stations in five states |
+| Explore water-quality trends | Interactive pH, turbidity, and temperature charts with selectable time ranges |
+| Explain unusual values | Transparent threshold-based insights with findings and suggested verification steps |
+| Export useful evidence | Downloadable PDF summary and formatted Excel workbook |
+| Expose a stable service interface | Documented JSON API, liveness/readiness routes, analytics, insights, exports, and Prometheus metrics |
 | Make development repeatable | Python quick start, Docker Compose stack, and documented verification commands |
 | Verify changes automatically | GitHub Actions tests, Ruff, Bandit, pip-audit, container build, and Trivy image scan |
 | Publish traceable release artifacts | Commit-SHA image in GHCR and downloadable SPDX SBOM |
@@ -73,8 +77,9 @@ flowchart LR
 
 | Component | Responsibility |
 |---|---|
-| AquaPulse web UI | Renders summary cards, sample station readings, site filter, and alerts; refreshes periodically |
-| Flask API | Serves health checks, summary, readings, alerts, and Prometheus exposition data |
+| AquaPulse web UI | Renders summary cards, sample readings, India map, interactive charts, explainable insights, and report links |
+| Flask API | Serves health checks, summary, readings, alerts, synthetic analytics, rule-based insights, exports, and Prometheus metrics |
+| Report generators | Creates a PDF station summary with ReportLab and a styled two-sheet Excel workbook with openpyxl |
 | Docker image | Packages the app on Python 3.12 slim, installs pinned runtime dependencies, and runs Gunicorn as a non-root user |
 | GitHub Actions CI | Runs tests and static/security checks on pull requests and pushes to `main`; builds and scans the image |
 | GitHub Actions Release | Publishes commit-addressed GHCR image and SBOM; deployment job is conditional on explicit configuration |
@@ -85,15 +90,16 @@ flowchart LR
 
 ### 3.2 Design decisions
 
-1. **Deterministic sample readings:** The dataset is bundled in the service so the main demo works without hardware, accounts, or network APIs. This is straightforward to reproduce, but intentionally not persistent or representative of real field operations.
+1. **Deterministic sample readings:** The dataset is bundled in the service so the main demo works without hardware, accounts, or network APIs. Fictional sample coordinates map to Dehradun (Uttarakhand), Shimla (Himachal Pradesh), Guwahati (Assam), Bhubaneswar (Odisha), and Bengaluru (Karnataka). These are not real installed sensor locations.
 2. **Read-only API:** The demo does not accept sensor writes, reducing unnecessary state and input complexity for the capstone.
 3. **Immutable release tags:** CI publishes a commit-SHA image; the deployment workflow renders that exact image into the Kustomize configuration rather than selecting a moving `latest` tag.
 4. **Canary rollout:** Argo Rollouts increases traffic/replica weight in stages (20%, 50%, then 100%) with pauses. Probes prevent unready pods from serving; rollout history supports undo.
 5. **Opt-in cloud deployment:** The local stack is the no-cost evaluation path. AWS is not provisioned automatically; Terraform and OIDC deployment require deliberate configuration and cloud-cost review.
+6. **Transparent insights and synthetic trends:** Charts use generated points derived from the bundled readings; insights apply documented threshold rules. Neither feature is a sensor history or a generative AI diagnosis.
 
 ## 4. Application behavior and API
 
-The dashboard displays five fictional stations across three zones. Its sample set includes four stations within the demo thresholds and one station with out-of-range pH and turbidity to make the attention workflow visible.
+The dashboard displays five fictional stations across three watershed zones and five Indian states. The sample set includes four stations within the demo thresholds and one station with out-of-range pH and turbidity to make the attention workflow visible. The map is a hand-drawn schematic for visualizing approximate sample points, not a geographic boundary map.
 
 | Measurement | Demonstration rule |
 |---|---|
@@ -112,9 +118,13 @@ These are application-demo rules only; they are not medical, legal, regulatory, 
 | `GET /api/v1/readings` | Readings and available zones |
 | `GET /api/v1/readings?site=East%20Reach` | Readings for an exact, known zone |
 | `GET /api/v1/alerts` | Out-of-range sample readings |
+| `GET /api/v1/analytics?hours=24` | Synthetic pH/turbidity/temperature series (24, 72, or 168 hours) |
+| `GET /api/v1/insights` | Transparent threshold findings and suggested checks |
+| `GET /api/v1/reports/water-quality.pdf` | Downloadable PDF snapshot |
+| `GET /api/v1/reports/water-quality.xlsx` | Downloadable Excel workbook |
 | `GET /metrics` | Prometheus request counter and sensor gauges |
 
-The API returns HTTP 400 for an unknown zone and JSON 404 responses for unknown routes. See [API.md](API.md) for request/response details and examples.
+The API returns HTTP 400 for an unknown zone or unsupported analytics range and JSON 404 responses for unknown routes. Chart time series are generated from each sample's latest values to make trends interactive; they are not historic field observations. “Water intelligence” is a small, explainable rules engine—not an external AI model—and its recommended checks are not water-safety guidance. See [API.md](API.md) for request/response details and examples.
 
 ## 5. End-to-end delivery workflow
 
@@ -205,10 +215,11 @@ The automated tests exercise:
 1. Liveness and readiness JSON responses.
 2. Dashboard, CSS, and JavaScript asset delivery.
 3. Consistency between sensor totals and healthy/attention counts.
-4. Filtering by known site and rejection of an unknown site.
-5. Alert creation for an out-of-range station.
-6. Prometheus metrics format and security response headers.
-7. JSON response behavior for an unknown route.
+4. Filtering by known site; India state data and rejection of an unknown site.
+5. Analytics series shape, supported time ranges, and invalid-range handling.
+6. Rule-based insight explanations and recommendations.
+7. Valid PDF download and Excel workbook structure/content.
+8. Alert creation, Prometheus metrics, security response headers, and JSON 404 behavior.
 
 ### 8.2 Recorded outcomes
 
@@ -216,7 +227,7 @@ The following results are from the committed GitHub revision and actual workflow
 
 | Validation | Recorded result | Evidence |
 |---|---|---|
-| Application tests | **Passed: 7 tests** | `pytest -q` in [CI run 46635584821](https://github.com/nikhil965/capstone-project/actions/runs/46635584821) |
+| Application tests | _Update after this feature branch's CI run_ | GitHub Actions |
 | Ruff lint | **Passed** | Same CI run |
 | Bandit source scan | **Passed** | Same CI run |
 | Python dependency audit | **Passed; no known vulnerabilities** | Same CI run |
