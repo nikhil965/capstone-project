@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081b20">
+    <meta name="description" content="Live water quality readings across the AquaPulse monitoring network.">
+    <title>AquaPulse — Water Intelligence</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="AquaPulse home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M20 3C15 12 8 19 8 25a12 12 0 0 0 24 0C32 19 25 12 20 3Z"/><path class="wave" d="M13 25c4-3 9 3 14 0"/></svg>
+          </span>
+          <span><strong>aqua<span>pulse</span></strong><small>WATER INTELLIGENCE</small></span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Overview <span class="nav-dot"></span></a>
+        <a class="nav-item" href="#stations"><span class="nav-icon">⌖</span> Monitoring stations</a>
+        <a class="nav-item" href="#alerts"><span class="nav-icon">◉</span> Alert center <span class="alert-count" id="nav-alert-count">—</span></a>
+        <div class="sidebar-bottom">
+          <div class="network-card">
+            <div class="network-heading"><span class="live-dot"></span> NETWORK STATUS</div>
+            <strong><span id="healthy-count-side">—</span> stations online</strong>
+            <span class="network-caption">Across <span id="site-count-side">—</span> watershed zones</span>
+            <div class="network-bar"><span id="network-bar"></span></div>
+          </div>
+          <div class="profile"><div class="avatar">AP</div><div><strong>Watershed team</strong><small>Monitoring network</small></div><span class="profile-menu">···</span></div>
+        </div>
+      </aside>
+
+      <main id="overview">
+        <header class="topbar">
+          <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+          <div class="top-actions">
+            <span class="last-updated"><span class="live-dot"></span> <span id="last-updated">Connecting…</span></span>
+            <button class="refresh-button" id="refresh" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+          </div>
+        </header>
+        <section class="content">
+          <div class="page-heading">
+            <div><div class="eyebrow">TUESDAY, 01 DECEMBER 2026 <span class="heading-line"></span> LIVE MONITORING</div>
+              <h1>Water, in <em>clear view.</em></h1>
+              <p class="subtitle">A real-time pulse check across your watershed network.</p>
+            </div>
+            <label class="site-select"><span class="sr-only">Filter by monitoring zone</span><span class="pin">⌖</span>
+              <select id="site-filter" aria-label="Filter by monitoring zone"><option value="">All zones</option></select><span class="select-arrow">⌄</span>
+            </label>
+          </div>
+
+          <div class="metrics-grid" aria-label="Network summary">
+            <article class="metric-card"><div class="metric-top"><span>MONITORED STATIONS</span><span class="metric-icon aqua">⌖</span></div><div class="metric-value" id="total-count">—</div><div class="metric-foot"><span class="metric-neutral">Across your network</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>WITHIN HEALTH RANGE</span><span class="metric-icon green">↗</span></div><div class="metric-value" id="healthy-count">—</div><div class="metric-foot"><span class="status-pip green-pip"></span><span id="healthy-percent" class="metric-positive">— of stations</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>NEEDS ATTENTION</span><span class="metric-icon amber">!</span></div><div class="metric-value" id="attention-count">—</div><div class="metric-foot"><span class="status-pip amber-pip"></span><span id="attention-copy" class="metric-warning">Checking readings</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span>WATERSHED ZONES</span><span class="metric-icon blue">⌘</span></div><div class="metric-value" id="site-count">—</div><div class="metric-foot"><span class="metric-neutral">Connected locations</span></div></article>
+          </div>
+
+          <div class="section-row"><div><div class="section-title">Station readings <span class="count-pill" id="station-pill">—</span></div><div class="section-description">Latest field measurements by monitoring station</div></div><div class="legend"><span><i class="legend-dot good"></i> Within range</span><span><i class="legend-dot warn"></i> Attention</span></div></div>
+          <section class="table-card" id="stations" aria-label="Station readings">
+            <div class="table-scroll"><table><thead><tr><th>STATION</th><th>WATERSHED ZONE</th><th>pH LEVEL <span class="th-hint">6.5 – 8.5</span></th><th>TURBIDITY <span class="th-hint">NTU</span></th><th>TEMPERATURE <span class="th-hint">°C</span></th><th>STATUS</th></tr></thead><tbody id="station-rows"><tr><td class="loading" colspan="6">Connecting to sensor network…</td></tr></tbody></table></div>
+            <div class="table-footer"><span id="table-count">Loading station data</span><span class="data-source"><span class="live-dot"></span> Sample telemetry</span></div>
+          </section>
+
+          <div class="section-row alert-heading" id="alerts"><div><div class="section-title">Attention needed <span class="count-pill amber-pill" id="alert-pill">—</span></div><div class="section-description">Readings outside configured water-quality limits</div></div><a class="text-link" href="#stations">View all stations <span>→</span></a></div>
+          <div class="alerts-grid" id="alert-list"><div class="alert-empty">Loading alert status…</div></div>
+          <footer><span>AQUAPULSE <span class="footer-sep">/</span> WATERSHED MONITORING</span><span>DEMO TELEMETRY <i class="footer-dot"></i> AUTO-REFRESH 30 SEC</span></footer>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

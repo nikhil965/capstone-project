@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aquapulse"
+version = "1.0.0"
+description = "Water-quality telemetry dashboard and observability demo"
+requires-python = ">=3.11"
+dependencies = ["Flask==3.1.3", "gunicorn==23.0.0"]
+
+[tool.setuptools.packages.find]
+include = ["aquapulse*"]
+
+[tool.setuptools.package-data]
+aquapulse = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.bandit]
+exclude_dirs = ["tests"]
