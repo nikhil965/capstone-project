@@ -72,7 +72,7 @@ jobs:
         with:
           role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-      - uses: azure/setup-kubectl@v4
+      - uses: azure/setup-kubectl@v5
       - name: Configure cluster access
         env:
           AWS_REGION: ${{ vars.AWS_REGION }}
