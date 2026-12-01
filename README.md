@@ -15,7 +15,7 @@ An end-to-end DevOps capstone: explore sample watershed readings in a polished d
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/nikhil965/capstone-project)
 
-![AquaPulse dashboard preview](docs/screenshots/dashboard.svg)
+![White-and-blue AquaPulse dashboard preview](docs/screenshots/dashboard.svg)
 
 </div>
 

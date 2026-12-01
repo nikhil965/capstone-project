@@ -1,81 +1,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
   <title id="title">AquaPulse water monitoring dashboard preview</title>
-  <desc id="description">Dark teal monitoring dashboard with station metrics, water readings, and an attention alert.</desc>
+  <desc id="description">White-and-blue water monitoring dashboard with station metrics, water readings, and an attention alert.</desc>
   <defs>
-    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#081719"/><stop offset="1" stop-color="#0b1c1e"/></linearGradient>
-    <linearGradient id="card" x2="1" y2="1"><stop stop-color="#11282a"/><stop offset="1" stop-color="#0e2023"/></linearGradient>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#f5f8ff"/><stop offset="1" stop-color="#edf4ff"/></linearGradient>
+    <linearGradient id="card" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
     <style>
-      .sans{font-family:Arial,sans-serif}.mono{font-family:monospace}.title{font-size:32px;font-weight:600;fill:#e7f2ef}.muted{fill:#8aa3a0}.aqua{fill:#65dcc1}.body{fill:#c6d6d1;font-size:12px}.small{font-size:10px}.tiny{font-size:9px}.label{fill:#91aaa5;font:10px monospace;letter-spacing:1px}.rule{stroke:#1b3639}
+      .sans{font-family:Arial,sans-serif}.mono{font-family:monospace}.title{font-size:32px;font-weight:600;fill:#142c4e}.muted{fill:#60728a}.aqua{fill:#2563eb}.body{fill:#304966;font-size:12px}.small{font-size:10px}.tiny{font-size:9px}.label{fill:#435b78;font:10px monospace;letter-spacing:1px}.rule{stroke:#dce7f5}
     </style>
   </defs>
   <rect width="1440" height="900" fill="url(#background)"/>
-  <rect width="238" height="900" fill="#0a1e21"/>
-  <path d="M238 0v900" stroke="#173134"/>
-  <rect x="22" y="24" width="37" height="37" rx="11" fill="#133e3c" stroke="#275a53"/>
-  <path d="M40 31c-5 9-10 14-10 20a10 10 0 0 0 20 0c0-6-5-11-10-20Z" fill="#65dcc1"/>
-  <text x="69" y="42" class="sans" font-size="19" font-weight="800" fill="#e7f2ef">aqua<tspan fill="#65dcc1">pulse</tspan></text>
-  <text x="70" y="56" class="mono" font-size="8" letter-spacing="1.5" fill="#779394">WATER INTELLIGENCE</text>
-  <text x="31" y="104" class="mono tiny" letter-spacing="1.4" fill="#617d7e">WORKSPACE</text>
-  <rect x="17" y="117" width="204" height="42" rx="7" fill="#153332"/>
-  <rect x="17" y="117" width="2" height="42" rx="1" fill="#65dcc1"/>
-  <text x="34" y="144" class="sans" font-size="12" fill="#d5eeea">◫  Overview</text>
-  <text x="34" y="188" class="sans" font-size="12" fill="#90a8a7">⌖  Monitoring stations</text>
-  <text x="34" y="230" class="sans" font-size="12" fill="#90a8a7">◉  Alert center</text>
-  <rect x="17" y="716" width="204" height="112" rx="8" fill="#102c2b" stroke="#1e3c3b"/>
-  <circle cx="34" cy="737" r="3" fill="#73d9a1"/>
+  <rect width="238" height="900" fill="#ffffff"/>
+  <path d="M238 0v900" stroke="#e1eaf5"/>
+  <rect x="22" y="24" width="37" height="37" rx="11" fill="#eaf2ff" stroke="#c8dcfb"/>
+  <path d="M40 31c-5 9-10 14-10 20a10 10 0 0 0 20 0c0-6-5-11-10-20Z" fill="#2563eb"/>
+  <text x="69" y="42" class="sans" font-size="19" font-weight="800" fill="#142c4e">aqua<tspan fill="#2563eb">pulse</tspan></text>
+  <text x="70" y="56" class="mono" font-size="8" letter-spacing="1.5" fill="#71839b">WATER INTELLIGENCE</text>
+  <text x="31" y="104" class="mono tiny" letter-spacing="1.4" fill="#71839b">WORKSPACE</text>
+  <rect x="17" y="117" width="204" height="42" rx="7" fill="#edf4ff"/>
+  <rect x="17" y="117" width="2" height="42" rx="1" fill="#2563eb"/>
+  <text x="34" y="144" class="sans" font-size="12" fill="#17438b">◫  Overview</text>
+  <text x="34" y="188" class="sans" font-size="12" fill="#536781">⌖  Monitoring stations</text>
+  <text x="34" y="230" class="sans" font-size="12" fill="#536781">◉  Alert center</text>
+  <rect x="17" y="716" width="204" height="112" rx="8" fill="#f1f7ff" stroke="#d7e5f7"/>
+  <circle cx="34" cy="737" r="3" fill="#168155"/>
   <text x="44" y="740" class="mono tiny" letter-spacing=".8" fill="#8aa7a1">NETWORK STATUS</text>
-  <text x="31" y="772" class="sans" font-size="13" font-weight="600" fill="#e7f2ef">4 stations online</text>
-  <text x="31" y="791" class="sans" font-size="10" fill="#789393">Across 3 watershed zones</text>
-  <rect x="31" y="808" width="175" height="3" rx="2" fill="#25403e"/><rect x="31" y="808" width="140" height="3" rx="2" fill="#65dcc1"/>
-  <path d="M238 64h1202" stroke="#173033"/>
-  <text x="282" y="39" class="sans small" fill="#789191">Workspace <tspan fill="#3b5a59">/</tspan> <tspan fill="#d5e5e1">Overview</tspan></text>
-  <circle cx="1176" cy="34" r="3" fill="#73d9a1"/>
+  <text x="31" y="772" class="sans" font-size="13" font-weight="600" fill="#142c4e">4 stations online</text>
+  <text x="31" y="791" class="sans" font-size="10" fill="#60728a">Across 3 watershed zones</text>
+  <rect x="31" y="808" width="175" height="3" rx="2" fill="#dbe7f6"/><rect x="31" y="808" width="140" height="3" rx="2" fill="#2563eb"/>
+  <path d="M238 64h1202" stroke="#e1eaf5"/>
+  <text x="282" y="39" class="sans small" fill="#60728a">Workspace <tspan fill="#9aacc2">/</tspan> <tspan fill="#425975">Overview</tspan></text>
+  <circle cx="1176" cy="34" r="3" fill="#168155"/>
   <text x="1187" y="38" class="mono tiny" fill="#82a19d">Updated 10:59 AM</text>
-  <rect x="1310" y="21" width="92" height="28" rx="5" fill="#122a2c" stroke="#274346"/>
-  <text x="1324" y="39" class="sans small" fill="#c1d5d0">↻  Refresh</text>
-  <text x="282" y="118" class="mono tiny" letter-spacing=".8" fill="#85a39e">TUESDAY, 01 DECEMBER 2026</text>
-  <path d="M475 114h25" stroke="#4b7770"/>
-  <text x="511" y="118" class="mono tiny" letter-spacing=".8" fill="#85a39e">LIVE MONITORING</text>
-  <text x="282" y="171" class="sans title">Water, in <tspan fill="#65dcc1">clear view.</tspan></text>
-  <text x="282" y="197" class="sans" font-size="12" fill="#8aa3a0">A real-time pulse check across your watershed network.</text>
-  <rect x="1243" y="167" width="159" height="35" rx="5" fill="#102527" stroke="#284346"/>
-  <text x="1257" y="189" class="sans" font-size="11" fill="#c5d8d3">⌖  All zones       ⌄</text>
+  <rect x="1310" y="21" width="92" height="28" rx="5" fill="#ffffff" stroke="#cbd9ec"/>
+  <text x="1324" y="39" class="sans small" fill="#294361">↻  Refresh</text>
+  <text x="282" y="118" class="mono tiny" letter-spacing=".8" fill="#5c7390">TUESDAY, 01 DECEMBER 2026</text>
+  <path d="M475 114h25" stroke="#93b4ec"/>
+  <text x="511" y="118" class="mono tiny" letter-spacing=".8" fill="#5c7390">LIVE MONITORING</text>
+  <text x="282" y="171" class="sans title">Water, in <tspan fill="#2563eb">clear view.</tspan></text>
+  <text x="282" y="197" class="sans" font-size="12" fill="#60728a">A real-time pulse check across your watershed network.</text>
+  <rect x="1243" y="167" width="159" height="35" rx="5" fill="#ffffff" stroke="#cbd9ec"/>
+  <text x="1257" y="189" class="sans" font-size="11" fill="#203b5e">⌖  All zones       ⌄</text>
   <g>
-    <rect x="282" y="225" width="266" height="115" rx="7" fill="url(#card)" stroke="#1c3739"/>
-    <rect x="561" y="225" width="266" height="115" rx="7" fill="url(#card)" stroke="#1c3739"/>
-    <rect x="840" y="225" width="266" height="115" rx="7" fill="url(#card)" stroke="#1c3739"/>
-    <rect x="1119" y="225" width="283" height="115" rx="7" fill="url(#card)" stroke="#1c3739"/>
-    <text x="300" y="250" class="label">MONITORED STATIONS</text><text x="301" y="293" class="sans" font-size="30" fill="#e7f2ef">5</text><text x="300" y="320" class="sans small muted">Across your network</text>
-    <text x="579" y="250" class="label">WITHIN HEALTH RANGE</text><text x="580" y="293" class="sans" font-size="30" fill="#e7f2ef">4</text><text x="580" y="320" class="sans small" fill="#73d9a1">● 80% of stations</text>
-    <text x="858" y="250" class="label">NEEDS ATTENTION</text><text x="859" y="293" class="sans" font-size="30" fill="#e7f2ef">1</text><text x="859" y="320" class="sans small" fill="#f3ba69">● Review flagged readings</text>
-    <text x="1137" y="250" class="label">WATERSHED ZONES</text><text x="1138" y="293" class="sans" font-size="30" fill="#e7f2ef">3</text><text x="1137" y="320" class="sans small muted">Connected locations</text>
+    <rect x="282" y="225" width="266" height="115" rx="7" fill="url(#card)" stroke="#dce7f5"/>
+    <rect x="561" y="225" width="266" height="115" rx="7" fill="url(#card)" stroke="#dce7f5"/>
+    <rect x="840" y="225" width="266" height="115" rx="7" fill="url(#card)" stroke="#dce7f5"/>
+    <rect x="1119" y="225" width="283" height="115" rx="7" fill="url(#card)" stroke="#dce7f5"/>
+    <text x="300" y="250" class="label">MONITORED STATIONS</text><text x="301" y="293" class="sans" font-size="30" fill="#142c4e">5</text><text x="300" y="320" class="sans small muted">Across your network</text>
+    <text x="579" y="250" class="label">WITHIN HEALTH RANGE</text><text x="580" y="293" class="sans" font-size="30" fill="#142c4e">4</text><text x="580" y="320" class="sans small" fill="#168155">● 80% of stations</text>
+    <text x="858" y="250" class="label">NEEDS ATTENTION</text><text x="859" y="293" class="sans" font-size="30" fill="#142c4e">1</text><text x="859" y="320" class="sans small" fill="#a75b08">● Review flagged readings</text>
+    <text x="1137" y="250" class="label">WATERSHED ZONES</text><text x="1138" y="293" class="sans" font-size="30" fill="#142c4e">3</text><text x="1137" y="320" class="sans small muted">Connected locations</text>
   </g>
-  <text x="282" y="382" class="sans" font-size="14" font-weight="600" fill="#e7f2ef">Station readings</text>
-  <rect x="397" y="368" width="23" height="18" rx="9" fill="#193433"/><text x="404" y="381" class="mono tiny" fill="#9bcfc2">5</text>
+  <text x="282" y="382" class="sans" font-size="14" font-weight="600" fill="#142c4e">Station readings</text>
+  <rect x="397" y="368" width="23" height="18" rx="9" fill="#eaf2ff"/><text x="404" y="381" class="mono tiny" fill="#2356a2">5</text>
   <text x="282" y="402" class="sans small muted">Latest field measurements by monitoring station</text>
-  <circle cx="1268" cy="378" r="3" fill="#73d9a1"/><text x="1277" y="382" class="sans tiny muted">Within range</text>
-  <circle cx="1361" cy="378" r="3" fill="#f3ba69"/><text x="1370" y="382" class="sans tiny muted">Attention</text>
-  <rect x="282" y="418" width="1120" height="271" rx="7" fill="#0e2023" stroke="#1d383a"/>
-  <path d="M282 458h1120" stroke="#1d383a" fill="#112629"/>
-  <rect x="283" y="419" width="1118" height="39" fill="#112629"/>
-  <text x="300" y="443" class="mono tiny" letter-spacing=".5" fill="#7f9a97">STATION</text><text x="492" y="443" class="mono tiny" fill="#7f9a97">WATERSHED ZONE</text><text x="692" y="443" class="mono tiny" fill="#7f9a97">pH LEVEL  6.5 – 8.5</text><text x="849" y="443" class="mono tiny" fill="#7f9a97">TURBIDITY NTU</text><text x="1015" y="443" class="mono tiny" fill="#7f9a97">TEMPERATURE °C</text><text x="1195" y="443" class="mono tiny" fill="#7f9a97">STATUS</text>
+  <circle cx="1268" cy="378" r="3" fill="#168155"/><text x="1277" y="382" class="sans tiny muted">Within range</text>
+  <circle cx="1361" cy="378" r="3" fill="#a75b08"/><text x="1370" y="382" class="sans tiny muted">Attention</text>
+  <rect x="282" y="418" width="1120" height="271" rx="7" fill="#ffffff" stroke="#dce7f5"/>
+  <path d="M282 458h1120" stroke="#dce7f5" fill="#f2f6fc"/>
+  <rect x="283" y="419" width="1118" height="39" fill="#f2f6fc"/>
+  <text x="300" y="443" class="mono tiny" letter-spacing=".5" fill="#62758d">STATION</text><text x="492" y="443" class="mono tiny" fill="#62758d">WATERSHED ZONE</text><text x="692" y="443" class="mono tiny" fill="#62758d">pH LEVEL  6.5 – 8.5</text><text x="849" y="443" class="mono tiny" fill="#62758d">TURBIDITY NTU</text><text x="1015" y="443" class="mono tiny" fill="#62758d">TEMPERATURE °C</text><text x="1195" y="443" class="mono tiny" fill="#62758d">STATUS</text>
   <g class="sans body">
-    <text x="300" y="486">⌖  North Intake</text><text x="300" y="500" class="mono tiny" fill="#708987">AQ-101</text><text x="492" y="490" fill="#8fa9a4">North Basin</text><text x="692" y="490" class="mono">7.2</text><text x="849" y="490" class="mono">1.8</text><text x="1015" y="490" class="mono">18.4</text><text x="1195" y="490" fill="#89dbad">● Within range</text>
-    <text x="300" y="531">⌖  Reedbed Outlet</text><text x="300" y="545" class="mono tiny" fill="#708987">AQ-102</text><text x="492" y="535" fill="#8fa9a4">North Basin</text><text x="692" y="535" class="mono">7.8</text><text x="849" y="535" class="mono">3.1</text><text x="1015" y="535" class="mono">19.1</text><text x="1195" y="535" fill="#89dbad">● Within range</text>
-    <text x="300" y="576">⌖  East Weir</text><text x="300" y="590" class="mono tiny" fill="#708987">AQ-201</text><text x="492" y="580" fill="#8fa9a4">East Reach</text><text x="692" y="580" class="mono" fill="#f3ba69">6.2</text><text x="849" y="580" class="mono" fill="#f3ba69">8.7</text><text x="1015" y="580" class="mono">23.8</text><text x="1195" y="580" fill="#f1bf7b">● Attention</text>
-    <text x="300" y="621">⌖  Marsh Gate</text><text x="300" y="635" class="mono tiny" fill="#708987">AQ-202</text><text x="492" y="625" fill="#8fa9a4">East Reach</text><text x="692" y="625" class="mono">7.4</text><text x="849" y="625" class="mono">2.4</text><text x="1015" y="625" class="mono">24.2</text><text x="1195" y="625" fill="#89dbad">● Within range</text>
-    <text x="300" y="666">⌖  South Reservoir</text><text x="300" y="680" class="mono tiny" fill="#708987">AQ-301</text><text x="492" y="670" fill="#8fa9a4">South Reservoir</text><text x="692" y="670" class="mono">7.1</text><text x="849" y="670" class="mono">1.2</text><text x="1015" y="670" class="mono">21.6</text><text x="1195" y="670" fill="#89dbad">● Within range</text>
+    <text x="300" y="486">⌖  North Intake</text><text x="300" y="500" class="mono tiny" fill="#637892">AQ-101</text><text x="492" y="490" fill="#637892">North Basin</text><text x="692" y="490" class="mono">7.2</text><text x="849" y="490" class="mono">1.8</text><text x="1015" y="490" class="mono">18.4</text><text x="1195" y="490" fill="#166c48">● Within range</text>
+    <text x="300" y="531">⌖  Reedbed Outlet</text><text x="300" y="545" class="mono tiny" fill="#637892">AQ-102</text><text x="492" y="535" fill="#637892">North Basin</text><text x="692" y="535" class="mono">7.8</text><text x="849" y="535" class="mono">3.1</text><text x="1015" y="535" class="mono">19.1</text><text x="1195" y="535" fill="#166c48">● Within range</text>
+    <text x="300" y="576">⌖  East Weir</text><text x="300" y="590" class="mono tiny" fill="#637892">AQ-201</text><text x="492" y="580" fill="#637892">East Reach</text><text x="692" y="580" class="mono" fill="#a75b08">6.2</text><text x="849" y="580" class="mono" fill="#a75b08">8.7</text><text x="1015" y="580" class="mono">23.8</text><text x="1195" y="580" fill="#985608">● Attention</text>
+    <text x="300" y="621">⌖  Marsh Gate</text><text x="300" y="635" class="mono tiny" fill="#637892">AQ-202</text><text x="492" y="625" fill="#637892">East Reach</text><text x="692" y="625" class="mono">7.4</text><text x="849" y="625" class="mono">2.4</text><text x="1015" y="625" class="mono">24.2</text><text x="1195" y="625" fill="#166c48">● Within range</text>
+    <text x="300" y="666">⌖  South Reservoir</text><text x="300" y="680" class="mono tiny" fill="#637892">AQ-301</text><text x="492" y="670" fill="#637892">South Reservoir</text><text x="692" y="670" class="mono">7.1</text><text x="849" y="670" class="mono">1.2</text><text x="1015" y="670" class="mono">21.6</text><text x="1195" y="670" fill="#166c48">● Within range</text>
   </g>
-  <path d="M282 695h1120" stroke="#1a3335"/>
-  <text x="300" y="716" class="sans tiny" fill="#728b89">Showing 5 monitoring stations</text><circle cx="1320" cy="712" r="3" fill="#73d9a1"/><text x="1330" y="716" class="mono tiny" fill="#728b89">Sample telemetry</text>
-  <text x="282" y="760" class="sans" font-size="14" font-weight="600" fill="#e7f2ef">Attention needed</text>
-  <rect x="410" y="746" width="23" height="18" rx="9" fill="#392c20"/><text x="418" y="759" class="mono tiny" fill="#efbe7c">1</text>
+  <path d="M282 695h1120" stroke="#e8eef6"/>
+  <text x="300" y="716" class="sans tiny" fill="#62758d">Showing 5 monitoring stations</text><circle cx="1320" cy="712" r="3" fill="#168155"/><text x="1330" y="716" class="mono tiny" fill="#62758d">Sample telemetry</text>
+  <text x="282" y="760" class="sans" font-size="14" font-weight="600" fill="#142c4e">Attention needed</text>
+  <rect x="410" y="746" width="23" height="18" rx="9" fill="#fff2d9"/><text x="418" y="759" class="mono tiny" fill="#9a5707">1</text>
   <text x="282" y="779" class="sans small muted">Readings outside configured water-quality limits</text>
-  <rect x="282" y="795" width="545" height="56" rx="6" fill="#1a2622" stroke="#433526"/>
-  <rect x="296" y="808" width="25" height="25" rx="6" fill="#3a2b1d"/><text x="305" y="826" class="sans" font-size="12" fill="#f3ba69">!</text>
-  <text x="332" y="817" class="sans small" font-weight="600" fill="#eadac5">East Weir · AQ-201</text>
-  <text x="332" y="833" class="sans small" fill="#b09a7e">pH 6.2 is outside 6.5–8.5 · Turbidity 8.7 NTU exceeds 5.0</text>
-  <path d="M282 872h1120" stroke="#1a3335"/>
-  <text x="282" y="890" class="mono" font-size="8" letter-spacing=".6" fill="#627e7b">AQUAPULSE / WATERSHED MONITORING</text>
-  <text x="1212" y="890" class="mono" font-size="8" letter-spacing=".6" fill="#627e7b">DEMO TELEMETRY · AUTO-REFRESH 30 SEC</text>
+  <rect x="282" y="795" width="545" height="56" rx="6" fill="#fffaf0" stroke="#e6d6ba"/>
+  <rect x="296" y="808" width="25" height="25" rx="6" fill="#fff2d9"/><text x="305" y="826" class="sans" font-size="12" fill="#a75b08">!</text>
+  <text x="332" y="817" class="sans small" font-weight="600" fill="#273f5b">East Weir · AQ-201</text>
+  <text x="332" y="833" class="sans small" fill="#586d86">pH 6.2 is outside 6.5–8.5 · Turbidity 8.7 NTU exceeds 5.0</text>
+  <path d="M282 872h1120" stroke="#e8eef6"/>
+  <text x="282" y="890" class="mono" font-size="8" letter-spacing=".6" fill="#71839b">AQUAPULSE / WATERSHED MONITORING</text>
+  <text x="1212" y="890" class="mono" font-size="8" letter-spacing=".6" fill="#71839b">DEMO TELEMETRY · AUTO-REFRESH 30 SEC</text>
 </svg>
