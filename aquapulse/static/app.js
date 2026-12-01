@@ -9,7 +9,7 @@ const metricConfig = {
   turbidity: { label: "Turbidity", unit: "NTU", min: 0 },
   temperature: { label: "Temperature", unit: "°C" },
 };
-const chartColors = ["#65dcc1", "#83a9ef", "#f3ba69", "#c89af1", "#ef8c8c"];
+const chartColors = ["#2563eb", "#0f52ba", "#0891b2", "#4f46e5", "#64748b"];
 const indiaOutline = [
   [23.5, 68.1], [22.0, 69.5], [20.7, 70.0], [20.8, 72.6], [18.9, 73.5],
   [16.0, 73.9], [15.0, 75.0], [11.0, 74.4], [8.0, 76.0], [8.4, 77.5],

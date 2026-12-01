@@ -1,0 +1,500 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f8ff;
+  --sidebar: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f8fbff;
+  --line: #dce7f5;
+  --muted: #60728a;
+  --text: #142c4e;
+  --aqua: #2563eb;
+  --green: #168155;
+  --amber: #a75b08;
+  --blue: #1d4ed8;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.sidebar {
+  background: #fff;
+  border-color: #e1eaf5;
+  box-shadow: 3px 0 16px #18396508;
+}
+
+.brand,
+.nav-item.active,
+.network-card > strong,
+.profile strong {
+  color: var(--text);
+}
+
+.brand-mark {
+  background: #eaf2ff;
+  border-color: #c8dcfb;
+}
+
+.brand-mark .wave {
+  stroke: #dbeafe;
+}
+
+.brand strong span,
+.active .nav-icon,
+.nav-dot,
+.refresh-button span,
+.export-button span {
+  color: var(--aqua);
+}
+
+.brand small,
+.nav-label,
+.profile small,
+.network-caption,
+.breadcrumb,
+.metric-neutral,
+.section-description,
+.legend,
+.table-footer,
+.map-note,
+.map-disclaimer,
+.chart-disclaimer,
+.chart-axis,
+.footer-sep {
+  color: var(--muted);
+}
+
+.nav-label {
+  color: #71839b;
+}
+
+.nav-item {
+  color: #536781;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #edf4ff;
+  color: #17438b;
+}
+
+.nav-item.active {
+  box-shadow: inset 3px 0 #2563eb;
+}
+
+.alert-count {
+  color: #9a5707;
+  background: #fff7e8;
+  border-color: #f2d5a6;
+}
+
+.network-card {
+  background: linear-gradient(145deg, #f1f7ff, #ffffff);
+  border-color: #d7e5f7;
+}
+
+.network-heading {
+  color: #526984;
+}
+
+.network-bar {
+  background: #dbe7f6;
+}
+
+.profile {
+  border-color: #e4ecf6;
+}
+
+.avatar {
+  background: #e5efff;
+  color: #1d4ed8;
+}
+
+.profile-menu,
+.nav-icon {
+  color: #71839b;
+}
+
+.topbar {
+  background: #fff;
+  border-color: #e1eaf5;
+}
+
+.breadcrumb span {
+  color: #9aacc2;
+}
+
+.breadcrumb strong,
+.last-updated {
+  color: #425975;
+}
+
+.refresh-button,
+.site-select,
+.period-select select {
+  background: #fff;
+  border-color: #cbd9ec;
+  color: #294361;
+}
+
+.refresh-button:hover {
+  background: #edf4ff;
+}
+
+.site-select select {
+  color: #203b5e;
+}
+
+.site-select select option {
+  background: #fff;
+  color: #142c4e;
+}
+
+.page-heading h1 em,
+.heading-line {
+  color: #2563eb;
+}
+
+.heading-line {
+  background: #93b4ec;
+}
+
+.eyebrow,
+.subtitle,
+.pin,
+.select-arrow {
+  color: #5c7390;
+}
+
+.metric-card,
+.feature-card,
+.table-card {
+  background: #fff;
+  border-color: #dce7f5;
+  box-shadow: 0 4px 16px #193b6808;
+}
+
+.metric-card {
+  border-radius: 12px;
+}
+
+.metric-top,
+.section-title {
+  color: #435b78;
+}
+
+.metric-icon.aqua,
+.metric-icon.blue,
+.report-icon {
+  background: #e8f1ff;
+  color: #2563eb;
+}
+
+.metric-icon.green {
+  background: #e9f7f0;
+  color: #168155;
+}
+
+.metric-icon.amber {
+  background: #fff5e5;
+  color: #a75b08;
+}
+
+.count-pill {
+  color: #2356a2;
+  background: #eaf2ff;
+}
+
+.amber-pill {
+  color: #9a5707;
+  background: #fff2d9;
+}
+
+.table-card {
+  border-radius: 12px;
+}
+
+thead,
+th {
+  background: #f2f6fc;
+}
+
+th {
+  color: #62758d;
+  border-color: #e0e9f4;
+}
+
+td {
+  color: #304966;
+  border-color: #e9eff7;
+}
+
+tbody tr:hover {
+  background: #f5f9ff;
+}
+
+.station-icon {
+  color: #2563eb;
+  background: #eef4ff;
+  border-color: #d2e1f8;
+}
+
+.station-name,
+.map-station strong {
+  color: #18385f;
+}
+
+.station-id,
+.th-hint,
+.site-name,
+.map-station small,
+.map-station .station-short,
+.map-list-heading,
+.map-legend {
+  color: #637892;
+}
+
+.status-badge.healthy {
+  color: #166c48;
+  background: #eaf7f0;
+  border-color: #c5e8d4;
+}
+
+.status-badge.attention {
+  color: #985608;
+  background: #fff5e5;
+  border-color: #f1d8ae;
+}
+
+.data-source {
+  color: #62758d;
+}
+
+.text-link {
+  color: #245cba;
+}
+
+.alert-card,
+.insight-card {
+  background: #fff;
+  border-color: #e6d6ba;
+  box-shadow: 0 3px 12px #193b6806;
+}
+
+.alert-icon,
+.insight-symbol {
+  color: #a75b08;
+  background: #fff2d9;
+}
+
+.alert-card strong,
+.insight-content strong {
+  color: #273f5b;
+}
+
+.alert-card p,
+.insight-content p {
+  color: #586d86;
+}
+
+.alert-meta,
+.insight-content small,
+.insight-meta {
+  color: #79664f;
+}
+
+.alert-empty {
+  color: #245cba;
+  background: #eef5ff;
+  border-color: #d1e2fb;
+}
+
+footer {
+  color: #71839b;
+  border-color: #e1eaf5;
+}
+
+.toast {
+  color: #17438b;
+  background: #edf4ff;
+  border-color: #bdd3f4;
+  box-shadow: 0 8px 24px #193b6818;
+}
+
+.india-map-wrap {
+  background: radial-gradient(ellipse at 50% 48%, #eff6ff 0, transparent 72%);
+  border-color: #e1eaf5;
+}
+
+.map-grid {
+  stroke: #d8e5f5;
+}
+
+.india-outline {
+  fill: #e6f0ff;
+  stroke: #83a8df;
+}
+
+.map-coast {
+  stroke: #b6cef0;
+}
+
+.map-marker .marker-halo {
+  fill: #2563eb;
+}
+
+.map-marker .marker-core {
+  fill: #2563eb;
+  stroke: #fff;
+}
+
+.map-marker.attention .marker-core {
+  fill: #d88920;
+  stroke: #fff;
+}
+
+.map-marker.attention .marker-halo {
+  fill: #d88920;
+}
+
+.map-marker text {
+  fill: #19385e;
+  stroke: #fff;
+}
+
+.map-list-heading {
+  border-color: #e3ebf5;
+}
+
+.map-list-heading span {
+  color: #2563eb;
+}
+
+.map-station {
+  border-color: #e8eef6;
+}
+
+.map-station:hover,
+.map-station.selected {
+  background: #edf4ff;
+}
+
+.analytics-card {
+  background: #fff;
+}
+
+.chart-toolbar {
+  border-color: #e5edf7;
+}
+
+.chart-tab {
+  color: #526984;
+}
+
+.chart-tab span {
+  color: #6a7f98;
+}
+
+.chart-tab.active {
+  color: #17438b;
+  background: #eaf2ff;
+  border-color: #cbdcf5;
+}
+
+.chart-tab.active span {
+  color: #245cba;
+}
+
+.chart-gridline {
+  stroke: #e1eaf5;
+}
+
+.chart-axis {
+  fill: #657b95;
+}
+
+.chart-point {
+  stroke: #fff;
+}
+
+.chart-legend span {
+  color: #536a85;
+}
+
+.chart-disclaimer {
+  border-color: #e5edf7;
+  color: #647a93;
+}
+
+.insight-card {
+  border-color: #dce7f5;
+}
+
+.insight-card.medium {
+  border-color: #e8d9ba;
+}
+
+.insight-card.medium .insight-symbol {
+  color: #9a690a;
+  background: #fff6dc;
+}
+
+.report-copy strong {
+  color: #19385e;
+}
+
+.report-copy p {
+  color: #60758e;
+}
+
+.export-button {
+  color: #fff;
+  background: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 2px 6px #2563eb22;
+}
+
+.export-button span {
+  color: #dbeafe;
+}
+
+.export-button:hover {
+  background: #1d4ed8;
+}
+
+.export-button.secondary {
+  color: #1d4ed8;
+  background: #fff;
+  border-color: #b9cdec;
+}
+
+.export-button.secondary span {
+  color: #2563eb;
+}
+
+.export-button.secondary:hover {
+  background: #edf4ff;
+}
+
+.station-highlight td {
+  background: #e8f1ff;
+}
+
+.map-station:focus-visible,
+.export-button:focus-visible,
+.chart-tab:focus-visible,
+.refresh-button:focus-visible,
+.nav-item:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
