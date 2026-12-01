@@ -6,6 +6,12 @@ Run `docker compose up --build`. The Python service exports `/metrics`; Promethe
 
 Compose binds demo services to the local loopback interface. The Grafana demo password is public and must be changed before exposing that service. Configure `GRAFANA_PASSWORD` in a local `.env` file to override it.
 
+## Public demo deployment on Render
+
+The repository includes a Render Blueprint in `render.yaml`. Click **Deploy to Render** in the README, sign in to Render, authorize access to this GitHub repository, and confirm the Blueprint. Render builds the Dockerfile, provides the `PORT` environment variable, and checks `/healthz`. After the first successful deploy, copy the public service URL shown in the Render dashboard.
+
+The free instance may sleep when idle, so the first request can take longer while it starts. The app uses sample data only; it has no authentication or persistent storage. Do not use the generated public service for sensitive or production data without adding the required controls. Render account authorization is required; this repository cannot create a service in your account by itself.
+
 ## Kubernetes prerequisites
 
 - A Kubernetes cluster and `kubectl` context with namespace-scoped deployment permissions.

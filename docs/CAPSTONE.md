@@ -18,9 +18,9 @@
 
 Software teams need a reliable way to move changes from source control to production while keeping releases observable, secure, and recoverable. This project demonstrates that lifecycle through AquaPulse, an educational water-quality monitoring application. A responsive dashboard presents sample station readings, zone-level filtering, and threshold alerts; a Flask API exposes the same data and Prometheus metrics.
 
-The application is packaged as a non-root container. GitHub Actions verifies changes, scans dependencies and the built image, publishes commit-addressed images to GitHub Container Registry (GHCR), and creates an SPDX software bill of materials (SBOM). An optional GitHub OIDC deployment path applies Kubernetes manifests and waits for an Argo Rollouts canary. Prometheus, Grafana, JSON logs, health checks, and recovery instructions provide an operations view. Terraform describes an optional AWS VPC and EKS cluster.
+The application is packaged as a non-root container. GitHub Actions verifies changes, scans dependencies and the built image, publishes commit-addressed images to GitHub Container Registry (GHCR), and creates an SPDX software bill of materials (SBOM). A Render Blueprint provides a direct path to a public demo after the repository owner authorizes a Render account. An optional GitHub OIDC deployment path applies Kubernetes manifests and waits for an Argo Rollouts canary. Prometheus, Grafana, JSON logs, health checks, and recovery instructions provide an operations view. Terraform describes an optional AWS VPC and EKS cluster.
 
-The repository is reproducible locally with Python or Docker Compose. CI has verified the application checks, container build, and image scan. Cloud infrastructure and cluster deployment remain opt-in; no claim is made that an AWS cluster was provisioned for this submission.
+The repository is reproducible locally with Python or Docker Compose. CI has verified the application checks, container build, and image scan. Public Render hosting requires the user to complete the service authorization flow; no claim is made that Render hosting or an AWS/Kubernetes cluster was provisioned for this submission.
 
 **Keywords:** DevOps, CI/CD, Docker, Kubernetes, Argo Rollouts, Terraform, Prometheus, Grafana, software supply chain.
 
@@ -78,6 +78,7 @@ flowchart LR
 | Docker image | Packages the app on Python 3.12 slim, installs pinned runtime dependencies, and runs Gunicorn as a non-root user |
 | GitHub Actions CI | Runs tests and static/security checks on pull requests and pushes to `main`; builds and scans the image |
 | GitHub Actions Release | Publishes commit-addressed GHCR image and SBOM; deployment job is conditional on explicit configuration |
+| Render Blueprint | Creates an optional public demo service using the Dockerfile and `/healthz` check after account authorization |
 | Kubernetes / Argo Rollouts | Runs three application replicas with probes and resource bounds; progresses the new revision through staged canary weights |
 | Prometheus / Grafana | Scrapes application metrics and displays request rates and configured/attention sensor totals |
 | Terraform | Describes optional AWS VPC, NAT gateway, EKS control plane, and managed worker nodes |
@@ -124,6 +125,8 @@ The API returns HTTP 400 for an unknown zone and JSON 404 responses for unknown 
 5. If the repository variable `DEPLOY_ROLE_ARN` is configured, the protected production job uses short-lived GitHub OIDC credentials to access AWS, applies the Kubernetes manifests, and waits for the canary rollout. Without that variable, deployment is skipped.
 6. Prometheus scrapes `/metrics`; Grafana displays the provisioned dashboard. JSON logs are written to stdout for container and cluster log collection.
 7. If a rollout is unhealthy, the operator investigates probes, logs, and dashboards, then uses Argo Rollouts undo to restore the previous revision.
+
+For a public demonstration without AWS, the repository owner can authorize Render using the README's **Deploy to Render** button. That service is separate from the GitHub Kubernetes release workflow and is not created until the Render Blueprint is confirmed.
 
 ### Workflow triggers
 
@@ -225,6 +228,8 @@ The following results are from the committed GitHub revision and actual workflow
 | Terraform plan/apply | **Not run** | AWS infrastructure is optional and billable |
 
 The compose file, YAML manifests, dashboard JSON, and browser JavaScript syntax were validated locally. A local Docker image build was not available because package-index networking from the local Docker build environment timed out; the GitHub-hosted Docker build and Trivy scan completed successfully. Terraform CLI was not installed in the local workspace, so this report does not claim `terraform validate` or an AWS apply.
+
+The Render Blueprint is included but has not been activated in a Render account. A public `onrender.com` URL is created only after the repository owner signs in, authorizes the repository, and confirms deployment.
 
 ### 8.3 Screenshot and evidence checklist
 

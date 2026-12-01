@@ -11,6 +11,8 @@ An end-to-end DevOps capstone: explore sample watershed readings in a polished d
 
 [Open the repository](https://github.com/nikhil965/capstone-project) · [Capstone report](docs/CAPSTONE.md) · [API reference](docs/API.md) · [Deployment guide](docs/DEPLOYMENT.md)
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/nikhil965/capstone-project)
+
 ![AquaPulse dashboard preview](docs/screenshots/dashboard.svg)
 
 </div>
@@ -59,6 +61,10 @@ GRAFANA_PASSWORD='choose-a-local-password' docker compose up --build
 ```
 
 Compose publishes these demo services on the local loopback interface. Stop the stack with `Ctrl+C`, or run `docker compose down` in another terminal.
+
+### Option C — public Render deployment
+
+Select **Deploy to Render** above and authorize Render to access this public GitHub repository. The included [`render.yaml`](render.yaml) creates a Docker web service, uses Render's assigned `PORT`, and checks `/healthz`. Render will display the generated public `onrender.com` address when the first deployment is healthy. Free services may sleep when idle and take time to wake up.
 
 ## Try the API
 
@@ -135,6 +141,7 @@ tests/                      Endpoint and behavior tests
 deploy/kubernetes/          Namespace, canary rollout, services, ingress, monitoring
 deploy/monitoring/          Prometheus scrape config and provisioned Grafana dashboard
 infra/terraform/             Optional AWS VPC and EKS infrastructure
+render.yaml                  One-click public demo deployment blueprint
 docs/CAPSTONE.md             Submission-ready report and evidence checklist
 docs/API.md                  Endpoint and threshold reference
 docs/DEPLOYMENT.md           Local, cluster, cloud, and recovery runbooks
