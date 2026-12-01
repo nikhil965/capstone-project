@@ -227,21 +227,21 @@ The following results are from the committed GitHub revision and actual workflow
 
 | Validation | Recorded result | Evidence |
 |---|---|---|
-| Application tests | _Update after this feature branch's CI run_ | GitHub Actions |
+| Application tests | **Passed: 10 tests** | [CI run 46641031819](https://github.com/nikhil965/capstone-project/actions/runs/46641031819) |
 | Ruff lint | **Passed** | Same CI run |
 | Bandit source scan | **Passed** | Same CI run |
 | Python dependency audit | **Passed; no known vulnerabilities** | Same CI run |
 | Docker image build | **Passed** | Same CI run |
 | Trivy image scan | **Passed; no blocking HIGH/CRITICAL findings** | Same CI run |
-| Release image and SBOM | **Passed** | [Release run 46635584724](https://github.com/nikhil965/capstone-project/actions/runs/46635584724) |
-| Local HTTP smoke test | **Passed**: health, summary, CSS asset, metrics | Verified during implementation |
-| Public Render service | **Live and verified**: `/healthz` returns `ok`; summary reports 5 sample stations | [Open deployed app](https://aquapulse-5ccc.onrender.com) |
+| Release image and SBOM | **Passed** | [Release run 46641031818](https://github.com/nikhil965/capstone-project/actions/runs/46641031818) |
+| Local HTTP smoke test | **Passed**: app endpoints and report downloads | Automated application tests |
+| Public Render service | **Previous revision still serving**: `/healthz` works, but new analytics route returns 404 | [Open deployed app](https://aquapulse-5ccc.onrender.com) |
 | Kubernetes canary in AWS | **Not run** | Deployment is opt-in and no cluster was provisioned |
 | Terraform plan/apply | **Not run** | AWS infrastructure is optional and billable |
 
 The compose file, YAML manifests, dashboard JSON, and browser JavaScript syntax were validated locally. A local Docker image build was not available because package-index networking from the local Docker build environment timed out; the GitHub-hosted Docker build and Trivy scan completed successfully. Terraform CLI was not installed in the local workspace, so this report does not claim `terraform validate` or an AWS apply.
 
-The Render Blueprint is active. The public service was checked at [aquapulse-5ccc.onrender.com](https://aquapulse-5ccc.onrender.com); `/healthz` returned `{"status":"ok"}` and `/api/v1/summary` reported 5 stations, 4 healthy, and 1 needing attention. The free instance may sleep when idle, so its first request after inactivity may take longer.
+The existing public service at [aquapulse-5ccc.onrender.com](https://aquapulse-5ccc.onrender.com) responds to `/healthz`, but the feature revision's new analytics route returned 404 during verification. The new revision is pushed and its GitHub CI and release workflows passed; confirm the Render deployment finishes before presenting the new features as live. The free instance may sleep when idle, so its first request after inactivity may take longer.
 
 ### 8.3 Screenshot and evidence checklist
 
@@ -251,8 +251,8 @@ The image above is a designed dashboard preview committed to the project. For a 
 
 - [ ] Capture the live dashboard at [aquapulse-5ccc.onrender.com](https://aquapulse-5ccc.onrender.com) with summary cards, station table, and attention alert visible.
 - [ ] Grafana AquaPulse operations dashboard with Prometheus data.
-- [ ] Passing GitHub Actions CI run showing both test and container jobs.
-- [ ] Release workflow showing image publication and SBOM artifact.
+- [x] Passing [GitHub Actions CI run](https://github.com/nikhil965/capstone-project/actions/runs/46641031819) showing both test and container jobs.
+- [x] Successful [Release workflow](https://github.com/nikhil965/capstone-project/actions/runs/46641031818) showing image publication and SBOM artifact.
 - [ ] (Optional) Argo Rollouts canary progressing in a configured Kubernetes cluster.
 - [ ] Add actual student/course details to the submission header.
 
@@ -291,5 +291,5 @@ The project also makes its boundaries explicit. A successful demonstration pipel
 - [ ] Confirm the [GitHub repository](https://github.com/nikhil965/capstone-project) is accessible to faculty.
 - [ ] Upload this completed report (PDF if required) and the project link.
 - [ ] Attach fresh dashboard and Grafana screenshots from your local Compose run.
-- [ ] Include the passing [CI run](https://github.com/nikhil965/capstone-project/actions/runs/46635584821) and [Release run](https://github.com/nikhil965/capstone-project/actions/runs/46635584724).
+- [x] Include the passing [CI run](https://github.com/nikhil965/capstone-project/actions/runs/46641031819) and [Release run](https://github.com/nikhil965/capstone-project/actions/runs/46641031818).
 - [ ] Do not claim AWS or Kubernetes deployment unless you actually provision and verify it.
