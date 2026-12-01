@@ -4,7 +4,7 @@
 
 Run `docker compose up --build`. The Python service exports `/metrics`; Prometheus scrapes it every 15 seconds and Grafana loads its datasource and AquaPulse dashboard automatically. The application writes structured JSON logs to stdout/stderr, which Docker retains and Kubernetes log agents can collect.
 
-Compose binds demo services to localhost only when used on a local machine. The Grafana demo password is public and must be changed before exposing that service. Configure `GRAFANA_PASSWORD` in a local `.env` file to override it.
+Compose binds demo services to the local loopback interface. The Grafana demo password is public and must be changed before exposing that service. Configure `GRAFANA_PASSWORD` in a local `.env` file to override it.
 
 ## Kubernetes prerequisites
 

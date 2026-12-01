@@ -1,62 +1,151 @@
+<div align="center">
+
 # AquaPulse
 
-**Water quality, at a glance.** AquaPulse is a self-contained monitoring dashboard and DevOps capstone: sample sensor data flows through a documented API, a secure container, automated CI/CD, a Kubernetes canary rollout, and Prometheus/Grafana.
+### Water quality, in clear view.
 
-![AquaPulse monitoring dashboard](docs/screenshots/dashboard.svg)
+An end-to-end DevOps capstone: explore sample watershed readings in a polished dashboard, then follow the code through automated checks, a secure container, Kubernetes canary delivery, and live observability.
 
-## Run it
+[![CI](https://github.com/nikhil965/capstone-project/actions/workflows/ci.yml/badge.svg)](https://github.com/nikhil965/capstone-project/actions/workflows/ci.yml)
+[![Release](https://github.com/nikhil965/capstone-project/actions/workflows/release.yml/badge.svg)](https://github.com/nikhil965/capstone-project/actions/workflows/release.yml)
 
-**Quick start (Python 3.11+):**
+[Open the repository](https://github.com/nikhil965/capstone-project) · [Capstone report](docs/CAPSTONE.md) · [API reference](docs/API.md) · [Deployment guide](docs/DEPLOYMENT.md)
+
+![AquaPulse dashboard preview](docs/screenshots/dashboard.svg)
+
+</div>
+
+## What is AquaPulse?
+
+AquaPulse is a reproducible water-quality monitoring demo and a complete software-delivery capstone. Its web dashboard presents sample station readings, zone filters, network-health summaries, and alerts. Its Flask API exposes the same data to clients and exports Prometheus metrics.
+
+The project also demonstrates how a change can move from GitHub to a tested, scanned image and—when explicitly configured—to a Kubernetes canary. Prometheus, Grafana, structured logs, health probes, and a rollback runbook show how that release can be observed and recovered.
+
+> **Educational demo only:** readings and thresholds are illustrative, not regulatory or public-health advice. There is no real sensor, authentication, durable database, or alert-delivery integration. Do not expose the demo publicly without adding appropriate safeguards.
+
+## Run the project
+
+### Option A — Python
+
+Requires Python 3.11 or newer.
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python -m aquapulse
 ```
 
-Open [http://localhost:8080](http://localhost:8080). The dashboard uses deterministic demonstration readings; no sensor hardware or API keys are needed.
+Open [http://localhost:8080](http://localhost:8080). The demo loads deterministic readings; sensor hardware, credentials, and cloud accounts are not required.
 
-**Docker Compose (app + Prometheus + Grafana):**
+### Option B — dashboard, Prometheus, and Grafana
+
+Requires Docker Engine and the Docker Compose plugin.
 
 ```bash
 docker compose up --build
 ```
 
-- Dashboard: http://localhost:8080
-- Prometheus: http://localhost:9090
-- Grafana: http://localhost:3000 (demo login `admin` / `aquapulse-demo`; change for non-local use)
+| Service | Address | What to look at |
+|---|---|---|
+| AquaPulse | [localhost:8080](http://localhost:8080) | Dashboard, JSON API, health checks, and metrics |
+| Prometheus | [localhost:9090](http://localhost:9090) | Scrape target `aquapulse` and exported metrics |
+| Grafana | [localhost:3000](http://localhost:3000) | Provisioned AquaPulse operations dashboard |
 
-Stop with `docker compose down`.
-
-## Verify
+Grafana's local-demo login is `admin` / `aquapulse-demo`. Override the password before sharing the machine or exposing the service:
 
 ```bash
-pip install -r requirements-dev.txt
+GRAFANA_PASSWORD='choose-a-local-password' docker compose up --build
+```
+
+Compose publishes these demo services on the local loopback interface. Stop the stack with `Ctrl+C`, or run `docker compose down` in another terminal.
+
+## Try the API
+
+```bash
+curl -fsS http://localhost:8080/healthz
+curl -fsS http://localhost:8080/api/v1/summary
+curl -fsS 'http://localhost:8080/api/v1/readings?site=East%20Reach'
+curl -fsS http://localhost:8080/api/v1/alerts
+curl -fsS http://localhost:8080/metrics
+```
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /` | Responsive monitoring dashboard |
+| `GET /healthz`, `GET /readyz` | Kubernetes liveness and readiness probes |
+| `GET /api/v1/summary` | Station, health, alert, and zone totals |
+| `GET /api/v1/readings` | Sample readings; optionally filter by a known `site` |
+| `GET /api/v1/alerts` | Out-of-range sample readings |
+| `GET /metrics` | Prometheus request counter and sensor gauges |
+
+Example summary from the included five-station dataset:
+
+```json
+{
+  "attention": 1,
+  "healthy": 4,
+  "sites": 3,
+  "total": 5
+}
+```
+
+The pH demonstration range is 6.5–8.5 inclusive; turbidity alert threshold is above 5 NTU; temperature alert threshold is above 32 °C. See the [API reference](docs/API.md) for response details and caveats.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Dev[Commit or pull request] --> CI[GitHub Actions]
+  CI --> Test[Tests · Ruff · Bandit · pip-audit]
+  CI --> Scan[Build image · Trivy scan]
+  Test --> Registry[GHCR image tagged with commit SHA]
+  Scan --> Registry
+  Registry --> CD[Optional GitHub OIDC deployment]
+  CD --> K8s[Kubernetes + Argo Rollouts canary]
+  App[AquaPulse Flask API and dashboard] --> Metrics[/metrics/]
+  App --> Logs[Structured JSON stdout]
+  K8s --> App
+  Metrics --> Prom[Prometheus]
+  Prom --> Grafana[Grafana dashboard]
+  TF[Terraform: AWS VPC + EKS] -. optional and billable .-> K8s
+```
+
+**Delivery flow:** pull requests run test, lint, dependency, and image security checks. A push to `main` publishes a commit-SHA-tagged GHCR image and an SPDX SBOM. Deployment is opt-in: configure the AWS OIDC and EKS repository variables from the [deployment guide](docs/DEPLOYMENT.md), and the workflow applies the immutable image through the Kubernetes Kustomize overlay and waits for the Argo Rollouts canary.
+
+## Verify locally
+
+```bash
+python -m pip install -r requirements-dev.txt
 pytest -q
 ruff check .
 bandit -q -r aquapulse
+pip-audit -r requirements.txt
 ```
 
-See [API reference](docs/API.md), [architecture and capstone report](docs/CAPSTONE.md), and [deployment guide](docs/DEPLOYMENT.md). All paths and commands assume the repository root.
-
-## Delivery lifecycle
-
-1. Push or open a pull request: GitHub Actions runs tests, lint, dependency/security checks, and a container build/scan.
-2. Push to `main`: the release workflow publishes an immutable SHA-tagged image to GHCR and records an SBOM.
-3. Configure the optional AWS OIDC deployment prerequisites in the deployment guide: the same workflow applies the Kubernetes manifests and waits for the Argo Rollouts canary to complete.
-4. Prometheus scrapes application metrics; Grafana ships with an importable dashboard. JSON logs are written to container stdout/stderr for cluster log collectors.
+The focused test suite covers the dashboard/static assets, liveness and readiness, summary consistency, zone filtering and invalid input, alerts, Prometheus output, security headers, and JSON 404 responses.
 
 ## Repository map
 
 ```text
-aquapulse/                  Flask API, sample telemetry, metrics, web UI
+aquapulse/                  Flask API, dashboard, sample telemetry, metrics
 tests/                      Endpoint and behavior tests
-.github/workflows/          CI security gates and image release / deployment
+.github/workflows/          CI security gates and image release / optional CD
+.github/dependabot.yml      Dependency, action, container, and Terraform updates
 deploy/kubernetes/          Namespace, canary rollout, services, ingress, monitoring
-deploy/monitoring/          Prometheus scrape config and Grafana dashboard
-infra/terraform/             AWS EKS infrastructure (opt-in)
-docs/                       Capstone report, API and operational runbooks
+deploy/monitoring/          Prometheus scrape config and provisioned Grafana dashboard
+infra/terraform/             Optional AWS VPC and EKS infrastructure
+docs/CAPSTONE.md             Submission-ready report and evidence checklist
+docs/API.md                  Endpoint and threshold reference
+docs/DEPLOYMENT.md           Local, cluster, cloud, and recovery runbooks
+docs/screenshots/            Illustrative dashboard preview
 ```
 
-The local Compose stack is intended for evaluation and development. AWS resources are **not** created by a workflow or by `docker compose`; Terraform deployment is opt-in and incurs cloud costs.
+## Capstone and deployment notes
+
+- **Report:** [docs/CAPSTONE.md](docs/CAPSTONE.md) includes the problem, architecture, implementation mapping, reproducible tests, verified CI results, limitations, and a ZOSIMA submission checklist. Add your student details and fresh environment screenshots before submission.
+- **Kubernetes:** requires a cluster with Argo Rollouts, plus the documented ingress and Prometheus Operator components.
+- **AWS:** Terraform is optional and billable. Review and narrow the EKS API endpoint CIDRs before applying; configure encrypted remote Terraform state for team/production use.
+- **Production hardening:** add identity and access control, TLS, durable telemetry storage, calibrated real sensor inputs, managed secrets, alert delivery, backups, reviewed immutable Action pins, and metric-gated promotion.
+
+The Compose stack is the recommended faculty demo: it runs locally without provisioning cloud infrastructure.

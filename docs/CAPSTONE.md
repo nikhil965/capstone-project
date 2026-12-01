@@ -1,115 +1,278 @@
-# AquaPulse: End-to-End DevOps Automation Capstone
+# AquaPulse
+## End-to-End DevOps Automation for Water-Quality Monitoring
 
-**Project:** AquaPulse — Water Quality Monitoring and Delivery Platform
+| Submission detail | Value |
+|---|---|
+| Student name | _Enter your name_ |
+| Student ID | _Enter your student ID_ |
+| Course / section | _Enter course and section_ |
+| Faculty | _Enter faculty name, if required_ |
+| Submission date | _Enter date_ |
+| GitHub repository | [github.com/nikhil965/capstone-project](https://github.com/nikhil965/capstone-project) |
 
-**Repository:** [github.com/nikhil965/capstone-project](https://github.com/nikhil965/capstone-project)
+> **Submission guidance:** This is the editable capstone report. Complete the student details, capture screenshots from your own running demo, export this Markdown to PDF if required, and upload the report and repository link to ZOSIMA. The repository's SVG dashboard is an illustrative preview, not a screenshot of a live deployment.
 
-**Student:** _Add your name and student ID before submission_
-**Submission note:** This Markdown report is the editable capstone document. Export or upload it to ZOSIMA with the repository link and screenshots from your own running environment.
+---
+
+## Abstract
+
+Software teams need a reliable way to move changes from source control to production while keeping releases observable, secure, and recoverable. This project demonstrates that lifecycle through AquaPulse, an educational water-quality monitoring application. A responsive dashboard presents sample station readings, zone-level filtering, and threshold alerts; a Flask API exposes the same data and Prometheus metrics.
+
+The application is packaged as a non-root container. GitHub Actions verifies changes, scans dependencies and the built image, publishes commit-addressed images to GitHub Container Registry (GHCR), and creates an SPDX software bill of materials (SBOM). An optional GitHub OIDC deployment path applies Kubernetes manifests and waits for an Argo Rollouts canary. Prometheus, Grafana, JSON logs, health checks, and recovery instructions provide an operations view. Terraform describes an optional AWS VPC and EKS cluster.
+
+The repository is reproducible locally with Python or Docker Compose. CI has verified the application checks, container build, and image scan. Cloud infrastructure and cluster deployment remain opt-in; no claim is made that an AWS cluster was provisioned for this submission.
+
+**Keywords:** DevOps, CI/CD, Docker, Kubernetes, Argo Rollouts, Terraform, Prometheus, Grafana, software supply chain.
 
 ## 1. Problem statement
 
-Water-quality teams need a quick way to understand sensor readings, locate out-of-range values, and deliver monitoring software without risky manual releases. A useful capstone should demonstrate more than a dashboard: it should show how a code change becomes a tested, scanned artifact, how that artifact is deployed safely, and how operators observe or recover it.
+Water-quality monitoring teams must identify measurements that warrant attention and deliver updates to monitoring software without introducing avoidable downtime. A dashboard alone does not demonstrate how the software is tested, secured, deployed, monitored, and recovered.
 
-AquaPulse solves this educational use case with an accessible monitoring UI and sample water sensor API, backed by an automated container-to-Kubernetes delivery workflow. It is intentionally a demonstration system: its sample data and thresholds are not regulatory guidance, and it is not a substitute for certified instruments or emergency monitoring.
+The capstone problem is therefore:
 
-## 2. Goals and success criteria
+> How can a small monitoring application be delivered through a reproducible, observable, and security-conscious software lifecycle, from a code change through an optional production-style Kubernetes release?
 
-- Give operators a responsive overview of station health, readings, zones, and alerts.
-- Expose documented, tested health, readiness, telemetry, and Prometheus metrics endpoints.
-- Make local evaluation reproducible using Python or Docker Compose.
-- Automate tests, linting, dependency review, security scanning, image publication, and optional cluster deployment.
-- Use non-root containers, restricted Kubernetes security context, probes, resource bounds, and a staged canary.
-- Provide operational evidence and recovery instructions suitable for a capstone review.
+AquaPulse answers this with a working sample-data application and an end-to-end automation design. Its scope is deliberately educational. It does not collect real sensor data, provide public-health guidance, persist telemetry, or replace certified environmental monitoring.
 
-## 3. Architecture and design
+## 2. Objectives and acceptance criteria
+
+| Objective | Acceptance evidence |
+|---|---|
+| Present water readings clearly | Responsive dashboard, site filter, health summary, station table, and attention list |
+| Expose a stable service interface | Documented JSON API, liveness/readiness routes, and Prometheus metrics endpoint |
+| Make development repeatable | Python quick start, Docker Compose stack, and documented verification commands |
+| Verify changes automatically | GitHub Actions tests, Ruff, Bandit, pip-audit, container build, and Trivy image scan |
+| Publish traceable release artifacts | Commit-SHA image in GHCR and downloadable SPDX SBOM |
+| Demonstrate a safer rollout strategy | Kubernetes Argo Rollouts canary, readiness gates, pauses, and rollback history |
+| Include operations visibility | Prometheus scrape configuration, provisioned Grafana dashboard, and structured application logs |
+| Describe infrastructure as code | Optional versioned Terraform configuration for AWS networking and EKS |
+| Document honest operating boundaries | Deployment prerequisites, recovery steps, costs, and non-production limitations |
+
+## 3. System architecture
 
 ```mermaid
 flowchart LR
-  Dev[Developer commit / pull request] --> CI[GitHub Actions: pytest, Ruff, Bandit, pip-audit, Trivy]
-  CI --> Registry[GitHub Container Registry: SHA-tagged image + SBOM]
-  Registry --> CD[Release workflow with GitHub OIDC]
-  CD --> Rollout[Argo Rollouts canary on Kubernetes]
-  Rollout --> App[AquaPulse Flask API + web dashboard]
-  App --> Prom[Prometheus scrape /metrics]
-  Prom --> Grafana[Grafana operations dashboard]
-  App --> Logs[Structured JSON stdout/stderr]
-  Terraform[Terraform: VPC + EKS] -. optional, billable .-> Rollout
+  Developer[Developer commit / pull request] --> CI[GitHub Actions CI]
+  CI --> Quality[pytest · Ruff · Bandit · pip-audit]
+  CI --> ImageBuild[Docker build · Trivy scan]
+  Quality --> GHCR[GHCR: immutable SHA image]
+  ImageBuild --> GHCR
+  GHCR --> Release[Release workflow · SPDX SBOM]
+  Release --> OIDC[Optional GitHub OIDC to AWS]
+  OIDC --> Rollout[Kubernetes · Argo Rollouts]
+  Rollout --> App[AquaPulse Flask service]
+  Browser[Operator browser] --> App
+  App --> Metrics[/metrics/]
+  App --> Logs[JSON logs to stdout]
+  Metrics --> Prometheus[Prometheus]
+  Prometheus --> Grafana[Grafana dashboard]
+  Terraform[Optional Terraform VPC + EKS] -. billable infrastructure .-> Rollout
 ```
 
-The application separates the dashboard, API, and health/metrics routes while keeping the sample telemetry read-only and deterministic. The service runs with Gunicorn in a minimal Python image. Kubernetes uses an Argo Rollouts `Rollout` rather than a plain Deployment: canary replica weight progresses through 20%, 50%, and 100% with pauses. A stable Kubernetes Service serves ready pods; probes and `maxUnavailable: 0` protect availability during progression.
+### 3.1 Components and responsibilities
 
-Terraform provisions an optional AWS VPC/EKS target. GitHub deployment is disabled unless `DEPLOY_ROLE_ARN` is configured, then authenticates with short-lived OIDC credentials. The local Compose stack provides an inexpensive path to demonstrate the app and observability without AWS.
-
-## 4. Implementation
-
-| Capability | Implementation evidence |
+| Component | Responsibility |
 |---|---|
-| Version control | GitHub repository, readable source tree, CI triggered on pull requests and `main` |
-| Application | `aquapulse/`: responsive HTML/CSS/JS dashboard; Flask JSON API; filtered sensor readings and alerts |
-| Containerization | `Dockerfile`: Python 3.12 slim base, unprivileged user, Gunicorn, healthcheck; `.dockerignore` |
-| CI/CD | `.github/workflows/ci.yml` and `release.yml`; tests/scans, GHCR SHA tags, SBOM, optional OIDC deploy |
-| Orchestration | `deploy/kubernetes/`: restricted namespace, health probes, resource bounds, Service, Ingress, ServiceMonitor |
-| Advanced deployment | Argo Rollouts canary with staged replica weights, pauses, rollback history |
-| Infrastructure as code | `infra/terraform/`: versioned VPC and EKS modules, private worker subnets, configurable inputs |
-| Monitoring | `/metrics`, Prometheus scrape config, Grafana datasource and provisioned operations dashboard |
-| Logging | Structured JSON request logs on stdout/stderr, with bounded route labels and no query-string logging |
-| Security | Container non-root/read-only posture, dropped capabilities, restricted pod security, dependency and image scans |
-| Recovery | Argo Rollouts undo, health/readiness endpoints, runbook, Terraform state and data durability caveats |
+| AquaPulse web UI | Renders summary cards, sample station readings, site filter, and alerts; refreshes periodically |
+| Flask API | Serves health checks, summary, readings, alerts, and Prometheus exposition data |
+| Docker image | Packages the app on Python 3.12 slim, installs pinned runtime dependencies, and runs Gunicorn as a non-root user |
+| GitHub Actions CI | Runs tests and static/security checks on pull requests and pushes to `main`; builds and scans the image |
+| GitHub Actions Release | Publishes commit-addressed GHCR image and SBOM; deployment job is conditional on explicit configuration |
+| Kubernetes / Argo Rollouts | Runs three application replicas with probes and resource bounds; progresses the new revision through staged canary weights |
+| Prometheus / Grafana | Scrapes application metrics and displays request rates and configured/attention sensor totals |
+| Terraform | Describes optional AWS VPC, NAT gateway, EKS control plane, and managed worker nodes |
 
-API contracts and threshold definitions are in [API.md](API.md); local, Kubernetes, cloud, and incident steps are in [DEPLOYMENT.md](DEPLOYMENT.md).
+### 3.2 Design decisions
 
-## 5. Reproduction and testing
+1. **Deterministic sample readings:** The dataset is bundled in the service so the main demo works without hardware, accounts, or network APIs. This is straightforward to reproduce, but intentionally not persistent or representative of real field operations.
+2. **Read-only API:** The demo does not accept sensor writes, reducing unnecessary state and input complexity for the capstone.
+3. **Immutable release tags:** CI publishes a commit-SHA image; the deployment workflow renders that exact image into the Kustomize configuration rather than selecting a moving `latest` tag.
+4. **Canary rollout:** Argo Rollouts increases traffic/replica weight in stages (20%, 50%, then 100%) with pauses. Probes prevent unready pods from serving; rollout history supports undo.
+5. **Opt-in cloud deployment:** The local stack is the no-cost evaluation path. AWS is not provisioned automatically; Terraform and OIDC deployment require deliberate configuration and cloud-cost review.
 
-### Local application
+## 4. Application behavior and API
+
+The dashboard displays five fictional stations across three zones. Its sample set includes four stations within the demo thresholds and one station with out-of-range pH and turbidity to make the attention workflow visible.
+
+| Measurement | Demonstration rule |
+|---|---|
+| pH | In range from 6.5 to 8.5, inclusive |
+| Turbidity | Attention when greater than 5 NTU |
+| Temperature | Attention when greater than 32 °C |
+
+These are application-demo rules only; they are not medical, legal, regulatory, or safety recommendations.
+
+| Route | Result |
+|---|---|
+| `GET /` | Dashboard page |
+| `GET /healthz` | Liveness response |
+| `GET /readyz` | Readiness response and configured station count |
+| `GET /api/v1/summary` | Station, healthy, attention, and zone totals |
+| `GET /api/v1/readings` | Readings and available zones |
+| `GET /api/v1/readings?site=East%20Reach` | Readings for an exact, known zone |
+| `GET /api/v1/alerts` | Out-of-range sample readings |
+| `GET /metrics` | Prometheus request counter and sensor gauges |
+
+The API returns HTTP 400 for an unknown zone and JSON 404 responses for unknown routes. See [API.md](API.md) for request/response details and examples.
+
+## 5. End-to-end delivery workflow
+
+1. A developer pushes a branch or opens a pull request.
+2. GitHub Actions installs the development dependencies and runs `pytest`, Ruff, Bandit, and `pip-audit`.
+3. CI builds the Docker image and runs Trivy against OS and Python library packages, failing on unfixed HIGH or CRITICAL findings.
+4. A push to `main` triggers the release workflow, which publishes a commit-SHA image to GHCR and uploads an SPDX SBOM artifact.
+5. If the repository variable `DEPLOY_ROLE_ARN` is configured, the protected production job uses short-lived GitHub OIDC credentials to access AWS, applies the Kubernetes manifests, and waits for the canary rollout. Without that variable, deployment is skipped.
+6. Prometheus scrapes `/metrics`; Grafana displays the provisioned dashboard. JSON logs are written to stdout for container and cluster log collection.
+7. If a rollout is unhealthy, the operator investigates probes, logs, and dashboards, then uses Argo Rollouts undo to restore the previous revision.
+
+### Workflow triggers
+
+| Workflow | Trigger | Main output |
+|---|---|---|
+| `CI` | Pull request; push to `main` | Test and security results; image build and vulnerability scan |
+| `Release` | Push to `main`; manual dispatch | GHCR image and SBOM; optional configured deployment |
+| Dependabot | Scheduled dependency checks | Update pull requests for Python, Actions, Docker, and Terraform |
+
+## 6. Security and reliability controls
+
+### Implemented controls
+
+- Runtime dependencies are pinned; CI audits Python dependencies.
+- CI scans the built image for HIGH and CRITICAL vulnerabilities. The image build upgrades OS packages to include current security updates.
+- The application container runs as an unprivileged user.
+- Kubernetes pods use a restricted namespace policy, non-root execution, a read-only root filesystem, dropped Linux capabilities, disabled privilege escalation, and a RuntimeDefault seccomp profile.
+- CPU and memory requests/limits are set; liveness and readiness probes are configured.
+- The Kubernetes service account token is not mounted into the application pod.
+- GitHub Actions uses least-privilege job permissions. Optional AWS deploy uses OIDC instead of stored AWS access keys.
+- Application request logs are structured JSON and record route templates rather than query strings.
+- Three rollout revisions are retained; canary pauses and `maxUnavailable: 0` support safer progression and recovery.
+- Dependabot monitors dependency and infrastructure automation updates.
+
+### Boundaries and remaining production work
+
+The demo has no user authentication, authorization, write endpoint, TLS termination, persistent store, real instrument integration, notification channel, or backup mechanism. The Compose Grafana password is intentionally a public demo credential. The optional Terraform EKS endpoint defaults to public access; narrow the allowed CIDRs before applying outside a disposable demo. Terraform state defaults to local and should be moved to an encrypted, access-controlled backend with locking for team use.
+
+The CI scan is evidence about the image at a point in time, not a security certification. Third-party Actions are referenced by version tags rather than immutable SHAs; production hardening should review and pin their full commit hashes. Canary pauses are timed; this configuration does not automatically evaluate application-specific Prometheus error-rate or latency gates.
+
+For real monitoring, add calibrated instruments, authenticated ingestion, validated domain thresholds, persistent and backed-up telemetry storage, access control, TLS, alert delivery, audit retention, operational ownership, and regulatory review.
+
+## 7. Reproduction instructions
+
+### 7.1 Run the app and tests with Python
+
+From the repository root (Python 3.11+):
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt
 pytest -q
 ruff check .
 bandit -q -r aquapulse
+pip-audit -r requirements.txt
 python -m aquapulse
 ```
 
-### Integrated local stack
+On Windows, activate the environment using `.venv\Scripts\Activate.ps1`.
+
+### 7.2 Run the integrated local stack
+
+Requires Docker Engine and Docker Compose:
 
 ```bash
 docker compose up --build
+```
+
+Open the app at `http://localhost:8080`, Prometheus at `http://localhost:9090`, and Grafana at `http://localhost:3000`. Test service endpoints:
+
+```bash
 curl -fsS http://localhost:8080/healthz
 curl -fsS http://localhost:8080/api/v1/summary
 curl -fsS http://localhost:8080/metrics
 ```
 
-Open the dashboard at `http://localhost:8080`, Prometheus at `http://localhost:9090`, and Grafana at `http://localhost:3000`. To capture evidence for ZOSIMA, add screenshots of the rendered dashboard, Grafana AquaPulse dashboard, passing CI run, and (if available) a canary progressing in Argo Rollouts. The repository includes an illustrative dashboard preview at `docs/screenshots/dashboard.svg`; capture a fresh browser screenshot from the running deployment for environment-specific evidence.
+Compose binds its published demo ports to loopback. The password is public demo material; do not expose Grafana without replacing it. Additional cluster and AWS steps are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
-### Results
+## 8. Test plan and verified results
 
-The automated tests check liveness/readiness, summary consistency, zone filtering and invalid-zone handling, alert generation, Prometheus metrics, security response headers, and JSON 404 behavior. CI additionally runs Ruff, Bandit, dependency auditing, a container build, and a Trivy HIGH/CRITICAL scan. Record the actual result from your run here before submission:
+### 8.1 Application tests
 
-| Check | Result / run link |
+The automated tests exercise:
+
+1. Liveness and readiness JSON responses.
+2. Dashboard, CSS, and JavaScript asset delivery.
+3. Consistency between sensor totals and healthy/attention counts.
+4. Filtering by known site and rejection of an unknown site.
+5. Alert creation for an out-of-range station.
+6. Prometheus metrics format and security response headers.
+7. JSON response behavior for an unknown route.
+
+### 8.2 Recorded outcomes
+
+The following results are from the committed GitHub revision and actual workflow runs, not estimates:
+
+| Validation | Recorded result | Evidence |
+|---|---|---|
+| Application tests | **Passed: 7 tests** | `pytest -q` in [CI run 46635584821](https://github.com/nikhil965/capstone-project/actions/runs/46635584821) |
+| Ruff lint | **Passed** | Same CI run |
+| Bandit source scan | **Passed** | Same CI run |
+| Python dependency audit | **Passed; no known vulnerabilities** | Same CI run |
+| Docker image build | **Passed** | Same CI run |
+| Trivy image scan | **Passed; no blocking HIGH/CRITICAL findings** | Same CI run |
+| Release image and SBOM | **Passed** | [Release run 46635584724](https://github.com/nikhil965/capstone-project/actions/runs/46635584724) |
+| Local HTTP smoke test | **Passed**: health, summary, CSS asset, metrics | Verified during implementation |
+| Kubernetes canary in AWS | **Not run** | Deployment is opt-in and no cluster was provisioned |
+| Terraform plan/apply | **Not run** | AWS infrastructure is optional and billable |
+
+The compose file, YAML manifests, dashboard JSON, and browser JavaScript syntax were validated locally. A local Docker image build was not available because package-index networking from the local Docker build environment timed out; the GitHub-hosted Docker build and Trivy scan completed successfully. Terraform CLI was not installed in the local workspace, so this report does not claim `terraform validate` or an AWS apply.
+
+### 8.3 Screenshot and evidence checklist
+
+![Illustrative AquaPulse dashboard preview](screenshots/dashboard.svg)
+
+The image above is a designed dashboard preview committed to the project. For a faculty submission, capture fresh screenshots from your own run and add them to this report or upload them alongside it:
+
+- [ ] Live dashboard in a browser with summary cards, station table, and attention alert visible.
+- [ ] Grafana AquaPulse operations dashboard with Prometheus data.
+- [ ] Passing GitHub Actions CI run showing both test and container jobs.
+- [ ] Release workflow showing image publication and SBOM artifact.
+- [ ] (Optional) Argo Rollouts canary progressing in a configured Kubernetes cluster.
+- [ ] Add actual student/course details to the submission header.
+
+Do not label the preview as a screenshot of a running cluster. The canary and AWS infrastructure screenshots are optional because cloud deployment is not enabled by default and may incur costs.
+
+## 9. Operational recovery
+
+1. Inspect rollout and pod readiness: `kubectl -n aquapulse argo rollouts get rollout aquapulse` and `kubectl -n aquapulse get pods`.
+2. Review recent logs: `kubectl -n aquapulse logs -l app.kubernetes.io/name=aquapulse --since=15m`.
+3. Check Prometheus target health and the Grafana AquaPulse dashboard.
+4. For a failed release, run `kubectl -n aquapulse argo rollouts undo aquapulse`, then confirm the prior revision becomes healthy.
+5. Remember that sample readings are in memory. This demo has no production data-recovery or backup path.
+
+## 10. Limitations and future enhancements
+
+| Current limitation | Reasonable next step |
 |---|---|
-| `pytest -q` | _Fill with local/CI result_ |
-| `ruff check .` | _Fill with local/CI result_ |
-| Bandit and `pip-audit` | _Fill with CI result_ |
-| Docker build and Trivy | _Fill with CI result_ |
-| Kubernetes canary | _Fill if a cluster was provisioned_ |
+| In-memory, fictional readings | Integrate authenticated sensor ingestion and a durable time-series store |
+| No authentication or user roles | Add identity provider integration, authorization policy, and audit events |
+| No notifications | Route validated alerts to an owned notification system with deduplication |
+| Timed canary pauses only | Add Argo Rollouts analysis templates using Prometheus error-rate and latency SLOs |
+| Optional AWS endpoint is public by default | Restrict CIDRs or run a private endpoint with an in-network deployment runner |
+| Terraform local state default | Configure remote encryption, versioning, and state locking |
+| Demo ingress hostname and controller assumptions | Configure DNS, certificate management, ingress policy, and cluster-specific selectors |
+| Static screenshots | Capture live app, Grafana, CI, and canary evidence for each evaluation run |
 
-## 6. Security, limitations, and ethics
+## 11. Conclusion
 
-CI checks known dependency and image vulnerabilities, but scanner output is time-dependent and a passing scan is not a security certification. The demo has no login, write endpoint, TLS termination, persistent store, or real sensor integration. Protect it behind an authenticated gateway before exposure; replace demo credentials, restrict package visibility, use a remote encrypted Terraform backend, and scope the OIDC role narrowly. Pin Actions by commit SHA for production supply-chain hardening.
+AquaPulse demonstrates the main stages of an end-to-end DevOps lifecycle in one accessible project: source control, automated verification, vulnerability scanning, immutable container publication, optional infrastructure provisioning, canary-based Kubernetes deployment, metrics, logs, and rollback guidance. Its local Compose stack provides a repeatable demonstration without cloud setup, while CI results provide verifiable evidence of the tested application and container path.
 
-Sample readings, alert limits, and status are illustrative. Real deployment requires validated sensor calibration, data provenance, regulatory review, an auditable data store, authentication/authorization, alert delivery, backups, and incident response with domain experts.
+The project also makes its boundaries explicit. A successful demonstration pipeline does not turn fictional readings into operational water-quality data, nor does it replace authentication, durable storage, expert-reviewed thresholds, or a production security review. Those additions are essential before adapting the capstone to a real monitoring service.
 
-## 7. Conclusion
+## 12. Final ZOSIMA checklist
 
-AquaPulse demonstrates the full delivery path from version-controlled code to an observable Kubernetes release. It combines a usable monitoring surface with automated verification, secure-by-default container and pod settings, staged canary deployment, metrics, structured logs, and infrastructure as code. The local stack makes the result repeatable for evaluation, while the report and runbook document the additional safeguards needed before real-world use.
-
-## 8. Submission checklist
-
-- [ ] Add student name, student ID, course, and date above.
-- [ ] Confirm the GitHub repository is accessible to faculty.
-- [ ] Run the local tests and paste actual results in Section 5.
-- [ ] Attach fresh screenshots/results from the running system and CI.
-- [ ] Upload this completed report and project link to ZOSIMA.
+- [ ] Enter name, student ID, course, faculty, and submission date.
+- [ ] Confirm the [GitHub repository](https://github.com/nikhil965/capstone-project) is accessible to faculty.
+- [ ] Upload this completed report (PDF if required) and the project link.
+- [ ] Attach fresh dashboard and Grafana screenshots from your local Compose run.
+- [ ] Include the passing [CI run](https://github.com/nikhil965/capstone-project/actions/runs/46635584821) and [Release run](https://github.com/nikhil965/capstone-project/actions/runs/46635584724).
+- [ ] Do not claim AWS or Kubernetes deployment unless you actually provision and verify it.

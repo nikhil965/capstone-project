@@ -3,7 +3,7 @@ services:
     build: .
     image: aquapulse:local
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     read_only: true
     tmpfs:
       - /tmp
@@ -21,7 +21,7 @@ services:
   prometheus:
     image: prom/prometheus:v3.2.1
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     volumes:
       - ./deploy/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     depends_on:
@@ -31,7 +31,7 @@ services:
   grafana:
     image: grafana/grafana:11.5.2
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-aquapulse-demo}
