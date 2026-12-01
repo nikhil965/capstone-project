@@ -235,13 +235,13 @@ The following results are from the committed GitHub revision and actual workflow
 | Trivy image scan | **Passed; no blocking HIGH/CRITICAL findings** | Same CI run |
 | Release image and SBOM | **Passed** | [Release run 46641031818](https://github.com/nikhil965/capstone-project/actions/runs/46641031818) |
 | Local HTTP smoke test | **Passed**: app endpoints and report downloads | Automated application tests |
-| Public Render service | **Previous revision still serving**: `/healthz` works, but new analytics route returns 404 | [Open deployed app](https://aquapulse-5ccc.onrender.com) |
+| Public Render service | **Live and verified**: health, analytics, insights, dashboard features, and PDF/Excel report downloads respond successfully | [Open deployed app](https://aquapulse-5ccc.onrender.com) |
 | Kubernetes canary in AWS | **Not run** | Deployment is opt-in and no cluster was provisioned |
 | Terraform plan/apply | **Not run** | AWS infrastructure is optional and billable |
 
 The compose file, YAML manifests, dashboard JSON, and browser JavaScript syntax were validated locally. A local Docker image build was not available because package-index networking from the local Docker build environment timed out; the GitHub-hosted Docker build and Trivy scan completed successfully. Terraform CLI was not installed in the local workspace, so this report does not claim `terraform validate` or an AWS apply.
 
-The existing public service at [aquapulse-5ccc.onrender.com](https://aquapulse-5ccc.onrender.com) responds to `/healthz`, but the feature revision's new analytics route returned 404 during verification. The new revision is pushed and its GitHub CI and release workflows passed; confirm the Render deployment finishes before presenting the new features as live. The free instance may sleep when idle, so its first request after inactivity may take longer.
+The public service at [aquapulse-5ccc.onrender.com](https://aquapulse-5ccc.onrender.com) was verified after deployment: `/healthz`, `/api/v1/analytics?hours=24`, `/api/v1/insights`, and both PDF and Excel report endpoints returned successful responses. The free instance may sleep when idle, so its first request after inactivity may take longer.
 
 ### 8.3 Screenshot and evidence checklist
 
