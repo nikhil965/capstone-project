@@ -11,6 +11,8 @@ An end-to-end DevOps capstone: explore sample watershed readings in a polished d
 
 [Open the repository](https://github.com/nikhil965/capstone-project) · [Capstone report](docs/CAPSTONE.md) · [API reference](docs/API.md) · [Deployment guide](docs/DEPLOYMENT.md)
 
+[![Open the live AquaPulse app](https://img.shields.io/badge/Live%20demo-AquaPulse-65dcc1?style=for-the-badge)](https://aquapulse-5ccc.onrender.com)
+
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/nikhil965/capstone-project)
 
 ![AquaPulse dashboard preview](docs/screenshots/dashboard.svg)
@@ -64,7 +66,7 @@ Compose publishes these demo services on the local loopback interface. Stop the 
 
 ### Option C — public Render deployment
 
-Select **Deploy to Render** above and authorize Render to access this public GitHub repository. The included [`render.yaml`](render.yaml) creates a Docker web service, uses Render's assigned `PORT`, and checks `/healthz`. Render will display the generated public `onrender.com` address when the first deployment is healthy. Free services may sleep when idle and take time to wake up.
+**The live app is deployed:** [aquapulse-5ccc.onrender.com](https://aquapulse-5ccc.onrender.com). Its health check and sample-reading API have been verified. The included [`render.yaml`](render.yaml) describes the Render service, uses Render's assigned `PORT`, and checks `/healthz`. Free services may sleep when idle and take time to wake up.
 
 ## Try the API
 

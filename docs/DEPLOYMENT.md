@@ -8,9 +8,9 @@ Compose binds demo services to the local loopback interface. The Grafana demo pa
 
 ## Public demo deployment on Render
 
-The repository includes a Render Blueprint in `render.yaml`. Click **Deploy to Render** in the README, sign in to Render, authorize access to this GitHub repository, and confirm the Blueprint. Render builds the Dockerfile, provides the `PORT` environment variable, and checks `/healthz`. After the first successful deploy, copy the public service URL shown in the Render dashboard.
+The Render Blueprint in `render.yaml` is deployed at [https://aquapulse-5ccc.onrender.com](https://aquapulse-5ccc.onrender.com). The live `/healthz` endpoint and sample-reading API were verified. The service builds the Dockerfile, uses Render's assigned `PORT`, and checks `/healthz`. For a new Render instance, click **Deploy to Render** in the README, authorize access to this GitHub repository, and confirm the Blueprint.
 
-The free instance may sleep when idle, so the first request can take longer while it starts. The app uses sample data only; it has no authentication or persistent storage. Do not use the generated public service for sensitive or production data without adding the required controls. Render account authorization is required; this repository cannot create a service in your account by itself.
+The free instance may sleep when idle, so the first request can take longer while it starts. The app uses sample data only; it has no authentication or persistent storage. Do not use the public service for sensitive or production data without adding the required controls.
 
 ## Kubernetes prerequisites
 

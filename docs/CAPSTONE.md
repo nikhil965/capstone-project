@@ -20,7 +20,7 @@ Software teams need a reliable way to move changes from source control to produc
 
 The application is packaged as a non-root container. GitHub Actions verifies changes, scans dependencies and the built image, publishes commit-addressed images to GitHub Container Registry (GHCR), and creates an SPDX software bill of materials (SBOM). A Render Blueprint provides a direct path to a public demo after the repository owner authorizes a Render account. An optional GitHub OIDC deployment path applies Kubernetes manifests and waits for an Argo Rollouts canary. Prometheus, Grafana, JSON logs, health checks, and recovery instructions provide an operations view. Terraform describes an optional AWS VPC and EKS cluster.
 
-The repository is reproducible locally with Python or Docker Compose. CI has verified the application checks, container build, and image scan. Public Render hosting requires the user to complete the service authorization flow; no claim is made that Render hosting or an AWS/Kubernetes cluster was provisioned for this submission.
+The repository is reproducible locally with Python or Docker Compose and is also deployed as a public Render demo at [aquapulse-5ccc.onrender.com](https://aquapulse-5ccc.onrender.com). Its health endpoint and sample-reading API were checked after deployment. CI has verified the application checks, container build, and image scan. An AWS/Kubernetes cluster was not provisioned for this submission.
 
 **Keywords:** DevOps, CI/CD, Docker, Kubernetes, Argo Rollouts, Terraform, Prometheus, Grafana, software supply chain.
 
@@ -224,12 +224,13 @@ The following results are from the committed GitHub revision and actual workflow
 | Trivy image scan | **Passed; no blocking HIGH/CRITICAL findings** | Same CI run |
 | Release image and SBOM | **Passed** | [Release run 46635584724](https://github.com/nikhil965/capstone-project/actions/runs/46635584724) |
 | Local HTTP smoke test | **Passed**: health, summary, CSS asset, metrics | Verified during implementation |
+| Public Render service | **Live and verified**: `/healthz` returns `ok`; summary reports 5 sample stations | [Open deployed app](https://aquapulse-5ccc.onrender.com) |
 | Kubernetes canary in AWS | **Not run** | Deployment is opt-in and no cluster was provisioned |
 | Terraform plan/apply | **Not run** | AWS infrastructure is optional and billable |
 
 The compose file, YAML manifests, dashboard JSON, and browser JavaScript syntax were validated locally. A local Docker image build was not available because package-index networking from the local Docker build environment timed out; the GitHub-hosted Docker build and Trivy scan completed successfully. Terraform CLI was not installed in the local workspace, so this report does not claim `terraform validate` or an AWS apply.
 
-The Render Blueprint is included but has not been activated in a Render account. A public `onrender.com` URL is created only after the repository owner signs in, authorizes the repository, and confirms deployment.
+The Render Blueprint is active. The public service was checked at [aquapulse-5ccc.onrender.com](https://aquapulse-5ccc.onrender.com); `/healthz` returned `{"status":"ok"}` and `/api/v1/summary` reported 5 stations, 4 healthy, and 1 needing attention. The free instance may sleep when idle, so its first request after inactivity may take longer.
 
 ### 8.3 Screenshot and evidence checklist
 
@@ -237,7 +238,7 @@ The Render Blueprint is included but has not been activated in a Render account.
 
 The image above is a designed dashboard preview committed to the project. For a faculty submission, capture fresh screenshots from your own run and add them to this report or upload them alongside it:
 
-- [ ] Live dashboard in a browser with summary cards, station table, and attention alert visible.
+- [ ] Capture the live dashboard at [aquapulse-5ccc.onrender.com](https://aquapulse-5ccc.onrender.com) with summary cards, station table, and attention alert visible.
 - [ ] Grafana AquaPulse operations dashboard with Prometheus data.
 - [ ] Passing GitHub Actions CI run showing both test and container jobs.
 - [ ] Release workflow showing image publication and SBOM artifact.
